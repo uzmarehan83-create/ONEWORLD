@@ -211,40 +211,189 @@ window.getONEWORLDLesson = function(subject, topic) {
 
 window.createONEWORLDLesson = function(subject, topic) {
 
+/* ==========================================
+   ONEWORLD — IMPROVED LESSON GENERATOR
+========================================== */
+
+window.createONEWORLDLesson = function(subject, topic) {
+
+  // Always use a properly written lesson if one exists.
   const saved = window.getONEWORLDLesson(subject, topic);
 
-  if (saved) {
-    return saved;
-  }
+  if (saved) return saved;
+
+  const subjectGuides = {
+
+    Mathematics: {
+      meaning: "Mathematics studies numbers, quantities, patterns, shapes and relationships.",
+      method: "Identify the given information, choose the correct mathematical rule, substitute the values, calculate carefully and check the result.",
+      example: "If a = 6, calculate 3a + 4.",
+      working: [
+        "Write the expression: 3a + 4.",
+        "Substitute a = 6: 3(6) + 4.",
+        "Multiply: 18 + 4.",
+        "Add: 22.",
+        "Final answer: 22."
+      ],
+      question: "If x = 7, calculate 2x + 5.",
+      answer: "19",
+      solution: "Substitute x = 7: 2(7) + 5 = 14 + 5 = 19."
+    },
+
+    Physics: {
+      meaning: "Physics studies matter, energy, forces and how objects and natural systems behave.",
+      method: "Identify the physical quantity, write down the known values, select the relevant scientific law, substitute the values and include the correct units.",
+      example: "An object travels 60 metres in 10 seconds. Calculate its average speed.",
+      working: [
+        "Write the formula: Speed = Distance ÷ Time.",
+        "Distance = 60 m.",
+        "Time = 10 s.",
+        "Substitute: Speed = 60 ÷ 10.",
+        "Answer: 6 m/s."
+      ],
+      question: "An object travels 100 metres in 20 seconds. Find its average speed.",
+      answer: "5 m/s",
+      solution: "Speed = distance ÷ time = 100 ÷ 20 = 5 m/s."
+    },
+
+    Chemistry: {
+      meaning: "Chemistry studies substances, their properties, their composition and the changes they undergo.",
+      method: "Identify the substances involved, understand their properties, identify the relevant chemical idea and explain what happens using scientific terms.",
+      example: "What is the difference between an element and a compound?",
+      working: [
+        "An element contains only one type of atom.",
+        "A compound contains two or more different elements chemically joined.",
+        "Water is a compound because it contains hydrogen and oxygen.",
+        "Oxygen is an element because it contains only oxygen atoms."
+      ],
+      question: "Is water an element or a compound?",
+      answer: "A compound.",
+      solution: "Water contains hydrogen and oxygen chemically joined together. Therefore, it is a compound."
+    },
+
+    Biology: {
+      meaning: "Biology is the study of living organisms, including their structures, functions, life processes and relationships.",
+      method: "Identify the organism or biological process, describe the structures involved, explain what each structure does and connect the steps to the result.",
+      example: "Why do plants need roots?",
+      working: [
+        "Roots anchor the plant in the soil.",
+        "Root hairs absorb water from the soil.",
+        "Mineral ions are also absorbed.",
+        "Water and minerals are transported to other parts of the plant."
+      ],
+      question: "Name two important functions of plant roots.",
+      answer: "Anchoring the plant and absorbing water and mineral ions.",
+      solution: "Roots hold the plant firmly in the soil. They also absorb water and mineral ions needed for growth."
+    },
+
+    Geography: {
+      meaning: "Geography studies Earth's physical features, environments, people, places and the relationships between humans and their surroundings.",
+      method: "Define the geographical feature, explain where and how it occurs, describe the processes involved and give a relevant real-world example.",
+      example: "Why are river valleys often important for farming?",
+      working: [
+        "Rivers can deposit fine sediment on nearby land.",
+        "This sediment can form fertile soil.",
+        "Water from rivers can be used to irrigate crops.",
+        "Flat areas near rivers can make farming easier.",
+        "Therefore, many river valleys support agriculture."
+      ],
+      question: "Give one reason why river floodplains can be useful for farming.",
+      answer: "They can contain fertile alluvial soil deposited by floodwater.",
+      solution: "When a river floods, it may deposit fine sediment called alluvium. This can make the surrounding soil fertile and suitable for growing crops."
+    },
+
+    History: {
+      meaning: "History studies people, events, societies and changes from the past using historical evidence.",
+      method: "Identify the event or person, establish the historical context, explain the causes and consequences, and support the explanation with relevant evidence.",
+      example: "Why do historians study historical sources?",
+      working: [
+        "Historical sources provide information about the past.",
+        "They can include documents, objects and buildings.",
+        "Historians examine the evidence and its reliability.",
+        "They compare different sources to build a better understanding."
+      ],
+      question: "Give one reason why historical sources are important.",
+      answer: "They provide evidence that helps historians understand the past.",
+      solution: "Historical sources contain information about past people, events and societies. Historians examine them to develop evidence-based explanations."
+    },
+
+    "Computer Science": {
+      meaning: "Computer Science studies computers, algorithms, programming, data and the principles behind computing systems.",
+      method: "Identify the computing problem, understand the input and expected output, describe the logical steps and test whether the solution works.",
+      example: "What are the three main stages of a simple input-process-output system?",
+      working: [
+        "Input: Data is entered into the system.",
+        "Process: The computer performs an operation on the data.",
+        "Output: The system displays or produces the result."
+      ],
+      question: "What does the processing stage do?",
+      answer: "It performs operations on the input data to produce a result.",
+      solution: "During processing, the computer follows instructions to calculate, organise or transform the input data."
+    },
+
+    English: {
+      meaning: "English develops reading, writing, speaking, listening, grammar and communication skills.",
+      method: "Understand the question, identify the relevant language rule, examine the context and construct a clear answer supported by evidence.",
+      example: "Identify the adjective in: The bright stars filled the dark sky.",
+      working: [
+        "Find the words that describe nouns.",
+        "Bright describes stars.",
+        "Dark describes sky.",
+        "Therefore, bright and dark are adjectives."
+      ],
+      question: "Identify the adjective in: The beautiful garden was peaceful.",
+      answer: "Beautiful and peaceful.",
+      solution: "Beautiful describes the garden, while peaceful describes the garden's condition."
+    },
+
+    Urdu: {
+      meaning: "Urdu develops reading, writing, vocabulary, grammar and communication skills in the Urdu language.",
+      method: "Read the question carefully, understand the vocabulary and context, identify the relevant grammatical or literary idea and write a clear answer.",
+      example: "اسم کسے کہتے ہیں؟",
+      working: [
+        "اسم کسی شخص، جگہ، چیز یا کیفیت کے نام کو کہتے ہیں۔",
+        "مثال: علی، اسلام آباد، کتاب۔",
+        "یہ تمام الفاظ اسم ہیں۔"
+      ],
+      question: "اسم کی ایک مثال لکھیں۔",
+      answer: "کتاب",
+      solution: "کتاب ایک چیز کا نام ہے، اس لیے یہ اسم ہے۔"
+    }
+  };
+
+  const guide = subjectGuides[subject] || {
+    meaning: subject + " is a subject that studies its own important ideas, concepts, skills and applications.",
+    method: "Understand the definition, identify the key concepts, examine a relevant example and explain how the ideas connect.",
+    example: "Explain one important concept related to " + topic + ".",
+    working: [
+      "Identify the meaning of the topic.",
+      "Identify its important features.",
+      "Explain how those features are connected.",
+      "Apply the idea to a suitable example.",
+      "Summarise the main point."
+    ],
+    question: "Explain the meaning and importance of " + topic + ".",
+    answer: "A complete answer should define the topic, explain its main features and include a relevant example.",
+    solution: "Begin with a clear definition. Explain the important features and show how they relate to the topic. Finish with a relevant example."
+  };
 
   return {
     explanation:
-      topic + " is an important topic in " + subject +
-      ". This topic needs a complete subject-specific lesson.",
+      topic + " is a topic in " + subject + ".\n\n" +
+      guide.meaning + "\n\n" +
+      "To understand " + topic + ", study its definition, main features, relevant processes and practical applications. " +
+      guide.method,
 
-    example:
-      "A detailed worked example for " + topic +
-      " has not been added yet.",
+    example: guide.example,
 
-    steps: [
-      "Read the topic title and identify what it means.",
-      "Find the important vocabulary and definitions.",
-      "Study the main facts, rules or processes.",
-      "Connect the facts to a real example.",
-      "Try applying the information to a question.",
-      "Review your answer and check your understanding."
-    ],
+    steps: guide.working,
 
-    practice:
-      "Write down the definition of " + topic +
-      " and explain one important feature.",
+    practice: guide.question,
 
-    answer:
-      "This topic needs an individually written answer.",
+    answer: guide.answer,
 
-    solution:
-      "A detailed solution for this topic has not been added yet. Review the topic's definition and main ideas before attempting the question."
+    solution: guide.solution
   };
 };
 
-console.log("ONEWORLD Learning Engine loaded successfully.");
+console.log("ONEWORLD improved lesson generator loaded.");
