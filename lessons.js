@@ -6221,3 +6221,411 @@ solution: "The word 'yet' encourages continued learning instead of treating a cu
 });
 
 console.log("ONEWORLD Life Skills: 25 topic lessons loaded.");
+// ==========================================
+// ONEWORLD — GEOGRAPHY LESSONS (PART 1)
+// ==========================================
+
+window.ONEWORLD_LESSONS.Geography =
+    window.ONEWORLD_LESSONS.Geography || {};
+
+Object.assign(window.ONEWORLD_LESSONS.Geography, {
+
+"The Earth": {
+explanation: "Earth is the third planet from the Sun and the only known planet that supports life. It has land, water and an atmosphere. Around 71% of Earth's surface is covered by water, while about 29% is land. Earth rotates on its axis, producing day and night, and revolves around the Sun, taking approximately one year to complete an orbit.",
+example: "If it is daytime in Pakistan, another part of Earth may be experiencing night because Earth is rotating.",
+steps: [
+"Earth rotates from west to east on its imaginary axis.",
+"The side facing the Sun experiences daytime.",
+"The side facing away from the Sun experiences night.",
+"Earth also revolves around the Sun in an elliptical orbit.",
+"One complete revolution takes about 365¼ days."
+],
+practice: "Why do we experience day and night?",
+answer: "Because Earth rotates on its axis.",
+solution: "As Earth rotates, different places face towards and away from the Sun. Places facing the Sun receive sunlight and experience day. Places facing away from it experience night."
+},
+
+"Continents and Oceans": {
+explanation: "A continent is one of Earth's major land areas. There are seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia. An ocean is a very large body of salt water. The five oceans are the Pacific, Atlantic, Indian, Southern and Arctic Oceans. Continents and oceans influence climate, trade, transport and human settlement.",
+example: "Pakistan is located in Asia and has a coastline along the Arabian Sea, which is part of the Indian Ocean.",
+steps: [
+"Identify the seven continents on a world map.",
+"Locate the five oceans surrounding and separating them.",
+"Find Asia, the continent where Pakistan is located.",
+"Locate the Indian Ocean south of Pakistan.",
+"Explain how oceans support transport, fishing and trade."
+],
+practice: "Which continent is Pakistan in, and which ocean is south of it?",
+answer: "Pakistan is in Asia, and the Indian Ocean is south of it.",
+solution: "Pakistan is located in South Asia. Its southern coastline meets the Arabian Sea, which belongs to the Indian Ocean."
+},
+
+"Latitude and Longitude": {
+explanation: "Latitude and longitude are imaginary lines used to identify exact locations on Earth. Lines of latitude run east to west and measure distance north or south of the Equator. Lines of longitude run from the North Pole to the South Pole and measure distance east or west of the Prime Meridian. Latitude and longitude are measured in degrees.",
+example: "A location at 30°N, 70°E is north of the Equator and east of the Prime Meridian.",
+steps: [
+"Find the Equator, which is 0° latitude.",
+"Measure latitude north or south of the Equator.",
+"Find the Prime Meridian, which is 0° longitude.",
+"Measure longitude east or west of the Prime Meridian.",
+"Combine the two coordinates to identify a location."
+],
+practice: "What does 25°S, 40°E tell us about a location?",
+answer: "It is 25 degrees south of the Equator and 40 degrees east of the Prime Meridian.",
+solution: "The letter S means south latitude. The letter E means east longitude. Together, these coordinates describe the location."
+},
+
+"Maps and Map Symbols": {
+explanation: "A map is a drawing of all or part of Earth's surface viewed from above. Maps use symbols to represent real features such as roads, rivers, buildings, forests and mountains. A map key or legend explains what each symbol means. A compass rose shows directions, helping readers understand where places are located.",
+example: "A blue line on a physical map may represent a river, while a black line may represent a road.",
+steps: [
+"Read the map title to understand what area is shown.",
+"Look at the legend to understand the symbols.",
+"Use the compass rose to identify directions.",
+"Find the symbols representing important features.",
+"Use the map to describe the location of places."
+],
+practice: "What is the purpose of a map key?",
+answer: "It explains the meaning of symbols used on a map.",
+solution: "Maps use small symbols instead of drawing every real object. The key tells the reader what each symbol represents."
+},
+
+"Scale and Direction": {
+explanation: "Map scale shows the relationship between a distance on a map and the actual distance on the ground. It may be written as a ratio, statement or scale bar. Direction describes where one place is in relation to another. The four main compass directions are north, south, east and west. Intermediate directions include northeast, northwest, southeast and southwest.",
+example: "If a map scale says 1 cm represents 5 km, then 4 cm on the map represents 20 km in reality.",
+steps: [
+"Read the scale carefully.",
+"Measure the distance between two places on the map.",
+"Multiply the map distance by the scale value.",
+"Write the answer using the correct unit.",
+"Use the compass directions to describe the route."
+],
+practice: "A map uses a scale of 1 cm = 5 km. Two towns are 6 cm apart. What is their actual distance?",
+answer: "30 km.",
+solution: "Actual distance = Map distance × Scale value. Therefore, 6 × 5 = 30 km."
+},
+
+"Weather and Climate": {
+explanation: "Weather is the condition of the atmosphere at a particular place and time. It includes temperature, rainfall, wind, humidity and cloud cover. Climate is the average weather pattern of a region over a long period, usually 30 years or more. Weather can change within hours, while climate describes longer-term patterns.",
+example: "A rainy afternoon is an example of weather. The generally hot and dry conditions of a desert over many years describe its climate.",
+steps: [
+"Measure temperature using a thermometer.",
+"Observe rainfall using a rain gauge.",
+"Study wind direction and speed.",
+"Record humidity and cloud cover.",
+"Compare weather records over many years to understand climate."
+],
+practice: "Explain one difference between weather and climate.",
+answer: "Weather describes short-term atmospheric conditions, while climate describes average weather patterns over a long period.",
+solution: "Today's temperature or rainfall describes weather. The usual temperature and rainfall pattern of a region over many years describes its climate."
+}
+
+});
+
+console.log("ONEWORLD Geography: Part 1 of 4 loaded.");
+// ==========================================
+// ONEWORLD — GEOGRAPHY LESSONS (PART 2)
+// ==========================================
+
+Object.assign(window.ONEWORLD_LESSONS.Geography, {
+
+"The Water Cycle": {
+explanation: "The water cycle is the continuous movement of water between Earth's surface and the atmosphere. Heat from the Sun causes evaporation, changing liquid water into water vapour. Plants release water vapour through transpiration. As water vapour cools, condensation forms clouds. Water then returns to Earth through precipitation, such as rain, snow or hail. Some water flows over the land, while some enters the ground.",
+example: "After the Sun heats a lake, some of its water evaporates. The water vapour rises, cools and forms clouds. Later, rain may fall from those clouds.",
+steps: [
+"Evaporation: The Sun heats water and changes it into water vapour.",
+"Transpiration: Plants release water vapour into the atmosphere.",
+"Condensation: Water vapour cools and forms tiny droplets in clouds.",
+"Precipitation: Water falls as rain, snow, sleet or hail.",
+"Collection: Water gathers in rivers, lakes and oceans or enters the ground.",
+"The cycle repeats as the Sun provides energy."
+],
+practice: "What happens during condensation?",
+answer: "Water vapour cools and changes into tiny liquid water droplets, forming clouds.",
+solution: "Warm water vapour rises into the atmosphere. At cooler heights, it loses heat and changes into tiny droplets. These droplets gather to form clouds."
+},
+
+"Rivers": {
+explanation: "A river is a natural flow of water that usually moves from higher land towards lower land. Most rivers begin at a source, such as a spring, lake or mountain area. They flow through channels and may receive water from smaller streams called tributaries. Rivers eventually enter a sea, ocean, lake or another river. Rivers provide freshwater, support farming, transport and create habitats.",
+example: "The Indus River begins in the Tibetan Plateau region, flows through Pakistan and eventually reaches the Arabian Sea.",
+steps: [
+"Identify the source, where the river begins.",
+"Follow the river channel downstream.",
+"Look for tributaries that join the main river.",
+"Identify the river mouth, where it ends.",
+"Explain how people and wildlife depend on the river."
+],
+practice: "What is a tributary?",
+answer: "A smaller river or stream that flows into a larger river.",
+solution: "A main river can receive water from several smaller streams. Each smaller stream joining it is called a tributary."
+},
+
+"River Features": {
+explanation: "Rivers create different landforms as they flow. In their upper course, rivers often travel down steep slopes and may form V-shaped valleys and waterfalls. In the middle course, valleys become wider and meanders may develop. In the lower course, rivers often flow more slowly across wide floodplains and may deposit sediment. These features develop through erosion, transportation and deposition.",
+example: "A waterfall may form where hard rock lies above softer rock. The softer rock wears away more quickly, creating a steep drop.",
+steps: [
+"Find the upper course near the river source.",
+"Look for steep valleys, rapids and waterfalls.",
+"Move downstream to the middle course.",
+"Identify wider valleys and meanders.",
+"Find the lower course near the river mouth, where floodplains and deposits may form."
+],
+practice: "Name two features commonly found in the upper course of a river.",
+answer: "V-shaped valleys and waterfalls.",
+solution: "The upper course usually has a steep gradient and fast-flowing water. This encourages vertical erosion, which helps create narrow V-shaped valleys. Waterfalls can form where rock layers erode at different rates."
+},
+
+"Erosion and Deposition": {
+explanation: "Erosion is the wearing away and removal of rock or soil by moving water, wind, ice or waves. Deposition happens when transported material is dropped because the moving force loses energy. Rivers can erode their beds and banks, carry sediment downstream and deposit it in slower-flowing areas. Both processes continuously change Earth's surface.",
+example: "A fast river may carry sand and small stones. When it enters a slower, flatter area, it may deposit some of that material.",
+steps: [
+"Weathering breaks rock into smaller pieces.",
+"Erosion removes and carries away loose material.",
+"Transportation moves the material by water, wind or ice.",
+"The moving force loses energy.",
+"Deposition occurs as the material is dropped."
+],
+practice: "A river slows down and drops the sand it was carrying. Is this erosion or deposition?",
+answer: "Deposition.",
+solution: "The river has lost some of its energy, so it can no longer carry as much sediment. It drops the sand onto the riverbed or nearby land. This process is deposition."
+},
+
+"Meanders and Oxbow Lakes": {
+explanation: "A meander is a bend or curve in a river channel. Water usually flows faster along the outside of a bend, causing more erosion. Water flows more slowly along the inside, where deposition can occur. Over time, a meander may become more curved. Sometimes the river cuts through the narrow neck of a bend, leaving the old loop separated as an oxbow lake.",
+example: "A river bend becomes increasingly curved as erosion occurs on its outer bank and deposition builds up on its inner bank.",
+steps: [
+"Identify a bend in the river called a meander.",
+"Faster water erodes the outside bank.",
+"Slower water deposits sediment on the inside bank.",
+"The bend gradually becomes more pronounced.",
+"The river may cut through the narrow neck.",
+"Deposition can seal the old bend, leaving an oxbow lake."
+],
+practice: "Why does erosion usually happen on the outside of a meander?",
+answer: "Water usually flows faster on the outside of the bend, giving it more energy to erode the bank.",
+solution: "The faster current has greater ability to remove soil and rock. On the inside of the bend, slower water loses energy and deposits sediment."
+},
+
+"Deltas": {
+explanation: "A delta is a landform that may develop where a river enters a sea, ocean or lake and deposits large amounts of sediment. As the river slows down, it drops sand, silt and clay. These materials can build up over time, forming new land. The river may divide into smaller channels called distributaries as it spreads across the delta.",
+example: "The Indus Delta is formed where the Indus River reaches the Arabian Sea. It contains important wetlands and habitats.",
+steps: [
+"A river carries sediment from upstream.",
+"The river approaches its mouth.",
+"The water slows as it enters a larger body of water.",
+"Sediment is deposited near the river mouth.",
+"Deposited material gradually builds up.",
+"The river may divide into distributaries across the delta."
+],
+practice: "What process is mainly responsible for building a river delta?",
+answer: "Deposition.",
+solution: "When a river enters a sea or lake, it usually loses speed. It can no longer carry all its sediment, so sand, silt and clay settle near the mouth and gradually build the delta."
+}
+
+});
+
+console.log("ONEWORLD Geography: Part 2 of 4 loaded.");
+// ==========================================
+// ONEWORLD — GEOGRAPHY LESSONS (PART 3)
+// ==========================================
+
+Object.assign(window.ONEWORLD_LESSONS.Geography, {
+
+"Glaciers": {
+explanation: "A glacier is a large, slow-moving mass of ice formed when layers of snow build up, become compressed and turn into ice. Glaciers develop in very cold places, especially high mountains and polar regions. Gravity causes them to move slowly downhill. As they move, glaciers erode rock, transport material and deposit sediment. They can create U-shaped valleys, lakes and other distinctive landforms.",
+example: "Glaciers in the Himalayas and Karakoram mountains store freshwater and feed rivers when ice melts.",
+steps: [
+"Snow falls and accumulates over many years.",
+"Lower snow layers are compressed by the weight above them.",
+"The compressed snow gradually becomes dense glacial ice.",
+"Gravity causes the glacier to move slowly.",
+"The moving ice erodes and transports rock.",
+"When ice melts or retreats, it may deposit material."
+],
+practice: "How is a glacier formed?",
+answer: "It forms when accumulated snow is compressed over many years into dense ice.",
+solution: "In cold regions, snow does not completely melt. New layers build up and press down on older snow. Over time, pressure changes the snow into dense ice, forming a glacier."
+},
+
+"Mountains": {
+explanation: "Mountains are high areas of land that rise steeply above their surroundings. They can form when tectonic plates collide, when volcanic activity builds up rock, or when large blocks of Earth's crust move along faults. Mountains influence climate, rainfall, rivers, vegetation and human settlement. Higher elevations are generally colder than lower areas.",
+example: "The Himalayas are a major mountain range in Asia. They formed as the Indian Plate moved towards and collided with the Eurasian Plate.",
+steps: [
+"Identify the mountain's height and surrounding landscape.",
+"Study how the mountain formed.",
+"Observe its slopes, valleys and peaks.",
+"Consider how height affects temperature and vegetation.",
+"Explain how mountains influence rivers and human activities."
+],
+practice: "Why are mountain areas usually colder than nearby lowlands?",
+answer: "Temperature generally decreases as altitude increases.",
+solution: "Air pressure decreases with height, and rising air expands and cools. Therefore, mountain peaks are usually colder than lower areas."
+},
+
+"Volcanoes": {
+explanation: "A volcano is an opening in Earth's crust through which molten rock, gases and ash can escape. Molten rock beneath Earth's surface is called magma. When it reaches the surface, it is called lava. Volcanoes commonly occur near tectonic plate boundaries, although some form above hotspots. Eruptions can create new landforms and fertile soils, but they can also damage communities and the environment.",
+example: "Mount Etna in Italy is an active volcano that has erupted many times.",
+steps: [
+"Heat inside Earth melts some rock, producing magma.",
+"Magma may collect beneath Earth's surface.",
+"Pressure can cause magma and gases to move upwards.",
+"An eruption releases lava, ash and gases.",
+"Cooling lava can form new layers of volcanic rock."
+],
+practice: "What is the difference between magma and lava?",
+answer: "Magma is molten rock beneath Earth's surface; lava is molten rock that has reached the surface.",
+solution: "The material is called magma while underground. Once it comes out through a volcanic opening, it is called lava."
+},
+
+"Earthquakes": {
+explanation: "An earthquake is the sudden shaking of the ground caused by the release of energy within Earth's crust. Many earthquakes happen when stress builds up along faults and rocks suddenly move. The point inside Earth where an earthquake begins is called the focus. The point directly above it on the surface is the epicentre. Earthquakes can damage buildings, roads and bridges.",
+example: "An earthquake may occur when two sections of Earth's crust suddenly move along a fault.",
+steps: [
+"Tectonic forces cause stress to build up in rocks.",
+"Rocks may become stuck along a fault.",
+"Stress continues to increase.",
+"The rocks suddenly slip and release energy.",
+"Seismic waves travel through Earth and cause shaking.",
+"Scientists record the waves to study the earthquake."
+],
+practice: "What is the epicentre of an earthquake?",
+answer: "The point on Earth's surface directly above the earthquake's focus.",
+solution: "The focus is where the earthquake starts underground. If we locate the point vertically above it on the surface, that location is called the epicentre."
+},
+
+"Plate Tectonics": {
+explanation: "Plate tectonics is the theory that Earth's outer rigid layer is divided into large pieces called tectonic plates. These plates move slowly over the hotter, softer material beneath them. Their movement can cause mountains, earthquakes, volcanoes and ocean trenches. At a convergent boundary, plates move towards each other. At a divergent boundary, they move apart. At a transform boundary, they slide past each other.",
+example: "The collision of the Indian Plate with the Eurasian Plate helped form the Himalayan mountain range.",
+steps: [
+"Earth's outer rigid layer is divided into tectonic plates.",
+"Heat inside Earth helps drive movement within the mantle.",
+"Plates move slowly in different directions.",
+"At convergent boundaries, plates move towards each other.",
+"At divergent boundaries, plates move apart.",
+"At transform boundaries, plates slide past each other.",
+"These movements create different geological features."
+],
+practice: "What type of plate boundary forms when two plates move towards each other?",
+answer: "A convergent boundary.",
+solution: "The word convergent means coming together. At this boundary, two plates move towards each other. Their collision or interaction can form mountains, trenches or volcanic zones."
+},
+
+"Natural Resources": {
+explanation: "Natural resources are materials and features from nature that people use to meet their needs. They include water, soil, forests, minerals, sunlight, wind and fossil fuels. Renewable resources can be replaced naturally within a relatively short period, such as sunlight and wind. Non-renewable resources, such as coal and petroleum, take millions of years to form and can run out. Responsible use helps protect resources for future generations.",
+example: "Solar energy is renewable because sunlight is naturally available, while coal is non-renewable because it takes millions of years to form.",
+steps: [
+"Identify the resource, such as water, forests or minerals.",
+"Explain how people use it.",
+"Classify it as renewable or non-renewable.",
+"Identify possible threats, such as pollution or overuse.",
+"Suggest ways to conserve it."
+],
+practice: "Why is coal classified as a non-renewable resource?",
+answer: "Because it takes millions of years to form and cannot be replaced quickly after use.",
+solution: "Coal forms from ancient plant material under heat and pressure over geological time. Humans use it much faster than nature can replace it, so its supply is limited."
+}
+
+});
+
+console.log("ONEWORLD Geography: Part 3 of 4 loaded.");
+// ==========================================
+// ONEWORLD — GEOGRAPHY LESSONS (PART 4)
+// ==========================================
+
+Object.assign(window.ONEWORLD_LESSONS.Geography, {
+
+"Population": {
+explanation: "Population is the total number of people living in a particular place at a given time. Population changes through births, deaths and migration. Population density measures the number of people living per unit of area, usually per square kilometre. Population distribution describes how people are spread across an area. Fertile land, water, jobs, transport and climate influence where people live.",
+example: "A city with 500,000 people living in an area of 100 square kilometres has a population density of 5,000 people per square kilometre.",
+steps: [
+"Identify the total population of an area.",
+"Find the area's size in square kilometres.",
+"Use the formula: Population density = Total population ÷ Area.",
+"Substitute the numbers.",
+"Write the answer in people per square kilometre."
+],
+practice: "A town has 60,000 people and covers 20 km². Calculate its population density.",
+answer: "3,000 people per km².",
+solution: "Population density = Population ÷ Area. = 60,000 ÷ 20. = 3,000 people per km²."
+},
+
+"Settlement": {
+explanation: "A settlement is a place where people live. Settlements may be rural or urban. Rural settlements are usually smaller and may depend on farming, fishing or forestry. Urban settlements include towns and cities, where people often work in industry, trade and services. Settlements develop near useful resources such as water, fertile soil, transport routes and employment.",
+example: "A village near a river may develop because the river provides water for homes, animals and farming.",
+steps: [
+"Identify whether the settlement is rural or urban.",
+"Examine its location and physical environment.",
+"Look for nearby water and natural resources.",
+"Identify transport links and employment opportunities.",
+"Explain why people chose to settle there."
+],
+practice: "Give two reasons why early settlements often developed near rivers.",
+answer: "Rivers provided freshwater and water for agriculture.",
+solution: "People needed freshwater for drinking and daily activities. River water also helped irrigate crops, while nearby fertile soil could support farming."
+},
+
+"Agriculture": {
+explanation: "Agriculture is the practice of growing crops and raising animals for food, raw materials and other products. It depends on factors such as soil fertility, temperature, rainfall, irrigation, technology and labour. Subsistence farming mainly produces food for the farmer's family, while commercial farming produces goods for sale. Agriculture supports food supplies, employment and industries.",
+example: "Farmers in Pakistan grow wheat, rice, cotton and sugarcane. The crops grown in an area depend partly on its climate, soil and water supply.",
+steps: [
+"Identify the crop or animal being produced.",
+"Study the climate and soil conditions.",
+"Check the availability of water and irrigation.",
+"Identify the farming methods and equipment used.",
+"Explain how the products support people and the economy."
+],
+practice: "Why is irrigation important in areas with low rainfall?",
+answer: "Irrigation supplies water to crops when rainfall is insufficient.",
+solution: "Plants need water to grow. In dry areas, natural rainfall may not provide enough moisture, so farmers use canals, pipes or other irrigation systems to water their fields."
+},
+
+"Urbanisation": {
+explanation: "Urbanisation is the process in which an increasing proportion of a country's population lives in towns and cities. It often happens when people move from rural areas to urban areas for education, jobs, healthcare and other opportunities. Urbanisation can encourage economic growth, but rapid and poorly planned growth may cause traffic, overcrowding, pollution and pressure on housing and public services.",
+example: "A person may move from a village to a city to attend university or find a job.",
+steps: [
+"Identify the reasons people move to cities.",
+"Explain how the urban population increases.",
+"Identify possible benefits, such as jobs and services.",
+"Identify possible problems, such as traffic and housing shortages.",
+"Suggest ways to manage urban growth through planning."
+],
+practice: "Give one benefit and one challenge of urbanisation.",
+answer: "A benefit is better access to jobs. A challenge is increased traffic congestion.",
+solution: "Cities often contain businesses, schools and hospitals, creating opportunities. However, when population grows faster than transport infrastructure, roads can become crowded."
+},
+
+"The Indus River": {
+explanation: "The Indus River is one of the most important rivers in South Asia and a major source of freshwater for Pakistan. It rises in the Tibetan Plateau region, flows through the Himalayan and Karakoram region and travels through Pakistan before reaching the Arabian Sea. Its water supports irrigation, agriculture, communities and ecosystems. The Indus River system includes several important tributaries.",
+example: "Farmers use water from the Indus River and its canal system to irrigate crops such as wheat, rice and cotton.",
+steps: [
+"Locate the river's source in the Tibetan Plateau region.",
+"Follow its route through the northern mountainous region.",
+"Trace its course through Pakistan.",
+"Identify the tributaries that join the river.",
+"Locate its delta and mouth near the Arabian Sea.",
+"Explain its importance for farming, water supplies and ecosystems."
+],
+practice: "Why is the Indus River important to Pakistan's agriculture?",
+answer: "It provides water for irrigation through the river and canal system.",
+solution: "Many parts of Pakistan receive limited rainfall. Water from the Indus River system is carried through canals to agricultural land, helping farmers grow crops."
+},
+
+"Environmental Change": {
+explanation: "Environmental change means alterations to the natural surroundings over time. These changes may happen naturally, such as through floods, volcanic eruptions and changing climate patterns. Human activities can also cause environmental change through deforestation, pollution, mining, construction and greenhouse gas emissions. Some changes damage habitats, reduce biodiversity and affect people's lives. Conservation and sustainable practices can reduce harmful effects.",
+example: "When a forest is cleared to build roads or buildings, wildlife may lose habitats and soil may become more exposed to erosion.",
+steps: [
+"Identify the environmental change.",
+"Determine whether it is mainly natural or human-caused.",
+"Explain its causes.",
+"Describe its effects on land, water, wildlife and people.",
+"Suggest realistic ways to reduce damage or protect the environment."
+],
+practice: "Explain one effect of deforestation on the environment.",
+answer: "Deforestation destroys habitats and can reduce biodiversity.",
+solution: "Trees provide food and shelter for many species. When forests are removed, animals and plants may lose the places they need to survive. This can reduce the number and variety of species in an area."
+}
+
+});
+
+console.log("ONEWORLD Geography: Part 4 of 4 loaded.");
+console.log("ONEWORLD Geography: all 25 topic lessons are now available.");
