@@ -5,523 +5,580 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ONEWORLD — Learning Without Limits</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#101014;
-  --panel:#18181f;
-  --panel2:#20202a;
-  --panel3:#262631;
-  --text:#f4f2fa;
-  --muted:#9693a5;
-  --line:#30303b;
-  --accent:#a78bfa;
-  --accent2:#d8b4fe;
-  --green:#9ee6c1;
-  --orange:#ffbd91;
-  --red:#ff9b9b;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080b12;--panel:#101722;--panel2:#151f2d;--line:#263344;--text:#f2f5f8;--muted:#9ba9ba;--lime:#c8ff69}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:250px;flex-shrink:0;background:#15151b;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
-.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
-.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#a78bfa,#e9a7c8);display:grid;place-items:center;color:#17131e;font-weight:900;font-size:22px}
-.brand-name{font-family:'Space Grotesk';font-size:19px;font-weight:700;letter-spacing:1px}
-.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;color:#777486;font-weight:800;letter-spacing:1.7px;padding:0 10px;margin-bottom:8px}
-.nav{display:grid;gap:5px}
-.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:10px;font-size:13px;display:flex;gap:12px;align-items:center}
-.nav button:hover,.nav button.active{background:#292532;color:#e7d9ff}
-.nav button.active{box-shadow:inset 3px 0 var(--accent)}
-.nav-icon{width:19px;text-align:center;font-size:16px}
-.calendar{background:#1d1c25;border:1px solid var(--line);border-radius:15px;padding:13px}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.cal-head strong{font-size:12px}
-.cal-head button{background:transparent;border:0;color:var(--muted);font-size:17px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
-.cal-grid span{font-size:9px;color:var(--muted);padding:5px 0}
-.cal-grid button{border:0;background:transparent;color:#d9d5e4;font-size:10px;padding:6px 0;border-radius:7px}
-.cal-grid button.today{background:var(--accent);color:#191421;font-weight:800}
-.cal-grid button.selected{outline:1px solid var(--green)}
-.sidebar-bottom{margin-top:auto;padding:12px;color:var(--muted);font-size:10px;line-height:1.7}
-.main{flex:1;min-width:0;padding:30px 36px 60px;max-width:1600px;margin:0 auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.breadcrumb{font-size:12px;color:var(--muted)}
-.breadcrumb b{color:var(--text)}
-.top-actions{display:flex;align-items:center;gap:10px}
-.pill{background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:11px;color:var(--muted)}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#393044;color:#e9d5ff;font-weight:800}
-.hero{padding:29px;border-radius:20px;background:linear-gradient(115deg,#282333,#24212c 55%,#30222b);border:1px solid #40354b;position:relative;overflow:hidden;margin-bottom:23px}
-.hero:after{content:"✦";position:absolute;right:45px;top:15px;font-size:110px;color:#ffffff0a}
-.eyebrow{color:var(--accent2);font-size:10px;font-weight:800;letter-spacing:2px}
-.hero h1{font-family:'Space Grotesk';font-size:clamp(27px,4vw,42px);line-height:1.1;margin:12px 0}
-.hero p{color:#c0b8cc;font-size:13px;max-width:570px;line-height:1.7}
-.hero button,.primary{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:#1c1725;font-weight:800;font-size:12px;margin-top:8px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:27px 0 14px}
-.section-head h2{font-family:'Space Grotesk';font-size:19px;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:25px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat .label{font-size:10px;color:var(--muted)}
-.stat .number{font-family:'Space Grotesk';font-size:25px;font-weight:700;margin-top:7px}
-.stat .small{font-size:10px;color:var(--green);margin-top:5px}
-.search-row{display:flex;gap:10px;margin:14px 0}
-.search-row input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);outline:none}
-.search-row input:focus{border-color:var(--accent)}
-.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.subject-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;transition:.2s;cursor:pointer}
-.subject-card:hover{transform:translateY(-3px);border-color:#8c75bb}
-.subject-top{display:flex;justify-content:space-between;align-items:center}
-.subject-icon{width:38px;height:38px;display:grid;place-items:center;background:#302a3c;border-radius:12px;font-size:19px}
-.subject-count{font-size:10px;color:var(--muted)}
-.subject-card h3{font-size:14px;margin:13px 0 5px}
-.subject-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
-.progress-track{height:4px;background:#34313c;border-radius:9px;margin-top:15px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));width:0}
-.topic-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:17px;align-items:start}
-.topic-list,.lesson-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
-.topic-list h3{font-size:14px;margin:0 0 12px}
-.topic-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;color:#c8c3d2;padding:10px;font-size:11px}
-.topic-item:hover,.topic-item.active{background:#302a3c;color:#f0e6ff}
-.topic-item.done:after{content:"✓";margin-left:auto;color:var(--green)}
-.lesson-panel{padding:24px}
-.lesson-kicker{font-size:10px;color:var(--accent2);font-weight:800;letter-spacing:1.6px}
-.lesson-panel h2{font-family:'Space Grotesk';font-size:27px;margin:9px 0}
-.lesson-intro{font-size:13px;color:#c3bece;line-height:1.8}
-.lesson-block{background:#20202a;border:1px solid #343440;border-radius:12px;padding:16px;margin-top:14px}
-.lesson-block h3{font-size:13px;margin:0 0 9px;color:var(--accent2)}
-.lesson-block p,.lesson-block li{font-size:12px;line-height:1.8;color:#d1ccda}
-.lesson-block ol{padding-left:20px;margin:8px 0}
-.example{background:#171720;border-left:3px solid var(--green);padding:12px;border-radius:7px;margin-top:10px}
-.example strong{color:var(--green);font-size:11px}
-.example p{margin:6px 0}
-.answer{color:var(--green)!important;font-weight:800}
-.lesson-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.secondary{background:#302a3c;color:#e8dcff;border:1px solid #4b405e;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:700}
-.primary{margin:0}
-.quiz-box{margin-top:15px;background:#292331;border:1px solid #51415f;border-radius:13px;padding:17px}
-.quiz-box input{width:100%;padding:10px;background:#171720;border:1px solid var(--line);border-radius:8px;color:white;margin:9px 0}
-.feedback{font-size:12px;margin-top:9px;line-height:1.6}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#19253b 0%,#080b12 48%);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.layout{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+.sidebar{background:#0b111b;border-right:1px solid var(--line);padding:24px 17px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font:700 25px 'Space Grotesk';letter-spacing:-1.5px;margin:0 0 4px}
+.brand span{color:var(--lime)}
+.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.navtitle{font-size:10px;letter-spacing:1.8px;color:#68788b;margin:28px 10px 9px}
+.nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;color:#aebaca;padding:12px;border-radius:11px;margin:3px 0;font-weight:600}
+.nav button:hover,.nav button.active{background:#1a2635;color:var(--lime)}
+.calendar{background:#111b28;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;font-weight:700}
+.calhead button{background:none;border:0;color:var(--muted);font-size:17px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calgrid span{font-size:10px;color:#8190a2;padding:5px 0}
+.calday{font-size:10px;padding:6px 0;border-radius:7px;color:#c7d0da}
+.calday.today{outline:1px solid var(--lime);color:var(--lime)}
+.calday.done{background:var(--lime);color:#14200b;font-weight:800}
+.main{padding:34px clamp(18px,4vw,58px);max-width:1500px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--lime);font-weight:700}
+h1,h2,h3{font-family:'Space Grotesk';letter-spacing:-1px}
+h1{font-size:clamp(32px,5vw,55px);line-height:1.04;margin:12px 0}
+h2{font-size:30px;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.7}
+.muted{color:var(--muted)}.small{font-size:12px}
+.hero{padding:30px;border:1px solid #354356;border-radius:23px;background:linear-gradient(120deg,#182638,#101723 65%,#1c2b31);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #c8ff6930;border-radius:50%;right:5%;top:-100px;box-shadow:0 0 0 24px #c8ff6908,0 0 0 50px #c8ff6905}
+.hero p{max-width:650px}
+.btn{border:0;border-radius:10px;padding:12px 17px;background:var(--lime);color:#14200c;font-weight:800}
+.btn.secondary{background:#202e40;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}
+.stat,.card,.lessonbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.stat strong{font:700 26px 'Space Grotesk';display:block;margin-top:8px}
+.stat span{color:var(--muted);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 15px;gap:12px}
+.subjectgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.subject{background:linear-gradient(145deg,#172333,#101722);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;min-height:135px}
+.subject:hover{border-color:var(--lime);transform:translateY(-3px)}
+.subject .emoji{font-size:25px}
+.subject h3{margin:12px 0 4px}
+.subject small{color:var(--muted)}
+.search{width:100%;background:#111b28;border:1px solid var(--line);padding:14px 16px;color:white;border-radius:12px;margin:15px 0}
+.topiclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.topic{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.topic:hover{border-color:var(--lime)}
+.topic.done{border-color:#6d963e}
+.pill{font-size:10px;background:#202e40;color:#b9c6d5;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.lessonbox{padding:25px;margin-top:18px;max-width:900px}
+.lessonbox h2{margin-top:12px}
+.lessonbox h3{margin-top:22px;color:var(--lime)}
+.example{background:#172437;border-left:3px solid var(--lime);padding:14px;border-radius:8px;color:#dce6f1;line-height:1.8}
+.quizopt{display:block;width:100%;text-align:left;background:#172232;border:1px solid var(--line);padding:13px;border-radius:10px;color:white;margin:8px 0}
+.quizopt:hover{border-color:var(--lime)}
+.quizopt.correct{border-color:#a9e75d;background:#26391d}
+.quizopt.wrong{border-color:#d47a7a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{height:8px;background:#273344;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:var(--lime)}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:600}
+.rank{color:var(--lime);font-weight:800}
 .hidden{display:none!important}
-.empty{color:var(--muted);font-size:12px;padding:20px;text-align:center}
-.back{background:transparent;border:0;color:var(--accent2);font-size:12px;margin-bottom:14px;padding:0}
-.footer{font-size:10px;color:#777486;margin-top:35px;text-align:center}
-@media(max-width:1000px){.subject-grid{grid-template-columns:repeat(2,1fr)}.main{padding:25px 20px}}
-@media(max-width:700px){.sidebar{width:65px;padding:18px 8px}.brand{padding:0;justify-content:center}.brand-name,.brand-sub,.nav-label,.nav button span:not(.nav-icon),.calendar,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.nav-icon{font-size:18px}.main{padding:20px 13px}.stats{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:1fr}.topic-layout{grid-template-columns:1fr}.topbar{margin-bottom:18px}.hero{padding:22px}.hero:after{right:12px}.lesson-panel{padding:17px}}
+.notice{padding:13px;background:#192638;border-radius:10px;color:#b9c7d7;font-size:12px;line-height:1.6;margin-top:15px}
+input:focus{outline:1px solid var(--lime)}
+footer{margin-top:40px;color:#68788b;font-size:11px;text-align:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;flex-wrap:wrap}.nav button{width:auto}.sidebar .calendar{max-width:340px}.subjectgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.stats{grid-template-columns:repeat(2,1fr)}.subjectgrid,.topiclist{grid-template-columns:1fr}.main{padding:20px 14px}.hero{padding:22px}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="layout">
 <aside class="sidebar">
-  <div class="brand">
-    <div class="brand-mark">O</div>
-    <div><div class="brand-name">ONEWORLD</div><div class="brand-sub">LEARNING WITHOUT LIMITS</div></div>
-  </div>
-
-  <div>
-    <div class="nav-label">WORKSPACE</div>
-    <nav class="nav">
-      <button class="active" data-page="home"><span class="nav-icon">⌂</span><span>Overview</span></button>
-      <button data-page="subjects"><span class="nav-icon">▦</span><span>All Subjects</span></button>
-      <button data-page="stats"><span class="nav-icon">◷</span><span>My Progress</span></button>
-    </nav>
-  </div>
-
+  <div class="brand">O<span>.</span> ONEWORLD</div>
+  <div class="tag">LEARNING WITHOUT LIMITS</div>
+  <div class="navtitle">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">⌂ Overview</button>
+    <button onclick="showPage('subjects',this)">◎ Subject worlds</button>
+    <button onclick="showPage('progress',this)">✧ My progress</button>
+    <button onclick="showPage('calendar',this)">▦ Learning calendar</button>
+    <button onclick="showPage('leaderboard',this)">♛ World leaderboard</button>
+  </nav>
+  <div class="navtitle">YOUR LEARNING CALENDAR</div>
   <div class="calendar">
-    <div class="cal-head"><button id="prevMonth">‹</button><strong id="monthName"></strong><button id="nextMonth">›</button></div>
-    <div class="cal-grid" id="calendarGrid"></div>
+    <div class="calhead"><button onclick="changeMonth(-1)">‹</button><b id="calmonth"></b><button onclick="changeMonth(1)">›</button></div>
+    <div class="calgrid" id="calgrid"></div>
+    <p class="small" style="margin:9px 0 0">Green days = lesson completed</p>
   </div>
-  <div class="sidebar-bottom">LEARN SOMETHING NEW EVERY DAY.<br>Small steps. Big possibilities.</div>
+  <div class="notice">Your learning progress and streak are saved in this browser. They do not automatically transfer to another device.</div>
 </aside>
 
 <main class="main">
-  <div class="topbar">
-    <div class="breadcrumb">ONEWORLD / <b id="crumb">Overview</b></div>
-    <div class="top-actions"><div class="pill">✦ Learning workspace</div><div class="avatar">O</div></div>
-  </div>
+<div class="topline"><div><div class="eyebrow">YOUR KNOWLEDGE UNIVERSE</div><div class="small muted">Explore. Understand. Grow.</div></div><div class="pill" id="xpTop">0 XP</div></div>
 
-  <section id="homePage">
-    <div class="hero">
-      <div class="eyebrow">A WORLD OF POSSIBILITIES</div>
-      <h1>Understand more.<br>Go further.</h1>
-      <p>A learning space built to help you understand concepts, follow worked examples, practise questions, and explore subjects at your own pace.</p>
-      <button onclick="showPage('subjects')">Explore subjects ↗</button>
-    </div>
+<section id="home">
+<div class="hero">
+<div class="eyebrow">A WORLD OF KNOWLEDGE</div>
+<h1>Learn beyond<br>every boundary.</h1>
+<p>Explore 21 subject worlds, discover hundreds of topics and build your understanding one lesson at a time.</p>
+<button class="btn" onclick="showPage('subjects')">Explore subjects →</button>
+</div>
+<div class="stats">
+<div class="stat"><span>Total XP</span><strong id="xpStat">0</strong></div>
+<div class="stat"><span>Lessons completed</span><strong id="doneStat">0</strong></div>
+<div class="stat"><span>Current streak</span><strong id="streakStat">0 🔥</strong></div>
+<div class="stat"><span>This week</span><strong id="weekStat">0/7</strong></div>
+</div>
+<div class="sectionhead"><div><div class="eyebrow">START YOUR JOURNEY</div><h2>Choose a subject</h2></div><button class="btn secondary" onclick="showPage('subjects')">All subjects</button></div>
+<div class="subjectgrid" id="homeSubjects"></div>
+</section>
 
-    <div class="stats">
-      <div class="stat"><div class="label">LESSONS COMPLETED</div><div class="number" id="completedStat">0</div><div class="small">Keep learning</div></div>
-      <div class="stat"><div class="label">SUBJECTS EXPLORED</div><div class="number" id="exploredStat">0</div><div class="small">Discover something new</div></div>
-      <div class="stat"><div class="label">AVAILABLE TOPICS</div><div class="number" id="topicsStat">420</div><div class="small">Across all subjects</div></div>
-      <div class="stat"><div class="label">LEARNING STREAK</div><div class="number" id="streakStat">0</div><div class="small">Days in a row</div></div>
-    </div>
+<section id="subjects" class="hidden">
+<div class="eyebrow">YOUR LEARNING PATH</div><h2>Which subject would you like to learn?</h2>
+<p>Choose a subject, then select a topic.</p>
+<div class="subjectgrid" id="allSubjects"></div>
+</section>
 
-    <div class="section-head"><div><h2>Explore your learning world</h2><p>Choose a subject to see its topics and worked examples.</p></div></div>
-    <div class="search-row"><input id="searchHome" placeholder="Search subjects or topics..."><button class="secondary" onclick="clearSearch()">Clear</button></div>
-    <div class="subject-grid" id="homeSubjects"></div>
-  </section>
+<section id="topics" class="hidden">
+<button class="btn secondary" onclick="showPage('subjects')">← All subjects</button>
+<div class="sectionhead"><div><div class="eyebrow" id="subjectEyebrow"></div><h2 id="subjectTitle"></h2><p id="subjectDescription"></p></div></div>
+<input class="search" id="topicSearch" placeholder="Search topics..." oninput="renderTopics()">
+<div class="topiclist" id="topicList"></div>
+</section>
 
-  <section id="subjectsPage" class="hidden">
-    <div class="section-head"><div><h2>All subjects</h2><p>Explore 21 subjects and 420 learning topics.</p></div></div>
-    <div class="search-row"><input id="searchAll" placeholder="Find a subject or topic..."></div>
-    <div class="subject-grid" id="allSubjects"></div>
-  </section>
+<section id="lesson" class="hidden">
+<button class="btn secondary" onclick="showPage('topics')">← Back to topics</button>
+<div class="lessonbox">
+<div class="eyebrow" id="lessonSubject"></div>
+<h2 id="lessonTitle"></h2>
+<p id="lessonIntro"></p>
+<h3>What you will understand</h3>
+<p id="lessonExplain"></p>
+<h3>Worked example</h3>
+<div class="example" id="lessonExample"></div>
+<h3>Step-by-step explanation</h3>
+<div class="example" id="lessonSteps"></div>
+<h3>Practice question</h3>
+<div class="example" id="lessonPractice"></div>
+<h3>Knowledge check</h3>
+<p id="quizQuestion"></p>
+<div id="quizOptions"></div>
+<p id="quizFeedback"></p>
+<button class="btn" id="completeBtn" disabled onclick="completeLesson()">Complete lesson +20 XP</button>
+</div>
+</section>
 
-  <section id="lessonPage" class="hidden">
-    <button class="back" onclick="showPage('subjects')">← Back to subjects</button>
-    <div class="section-head"><div><h2 id="subjectHeading">Subject</h2><p id="subjectDescription"></p></div></div>
-    <div class="topic-layout">
-      <div class="topic-list"><h3>Topics in this subject</h3><div id="topicButtons"></div></div>
-      <article class="lesson-panel" id="lessonContent"><div class="empty">Choose a topic to begin.</div></article>
-    </div>
-  </section>
+<section id="progress" class="hidden">
+<div class="eyebrow">YOUR JOURNEY</div><h2>My progress</h2><p>Every lesson completed is another step forward.</p>
+<div class="stats">
+<div class="stat"><span>Total XP</span><strong id="pXP">0</strong></div>
+<div class="stat"><span>Completed</span><strong id="pDone">0</strong></div>
+<div class="stat"><span>Current streak</span><strong id="pStreak">0</strong></div>
+<div class="stat"><span>Best streak</span><strong id="pBest">0</strong></div>
+</div>
+<div class="card"><h3>Learning activity this week</h3><div class="row" id="weekBars"></div></div>
+<div class="sectionhead"><h3>Subject progress</h3></div><div id="subjectProgress"></div>
+</section>
 
-  <section id="statsPage" class="hidden">
-    <div class="section-head"><div><h2>Your learning progress</h2><p>Your progress is saved in this browser.</p></div></div>
-    <div class="stats">
-      <div class="stat"><div class="label">COMPLETED</div><div class="number" id="progressCompleted">0</div></div>
-      <div class="stat"><div class="label">SUBJECTS EXPLORED</div><div class="number" id="progressSubjects">0</div></div>
-      <div class="stat"><div class="label">TOTAL TOPICS</div><div class="number">420</div></div>
-      <div class="stat"><div class="label">STREAK</div><div class="number" id="progressStreak">0</div></div>
-    </div>
-    <div class="lesson-block"><h3>Your progress by subject</h3><div id="subjectProgress"></div></div>
-    <div class="lesson-block"><h3>About your progress</h3><p>Completed lessons and your streak are stored on this device using browser storage. This is not a global leaderboard or an online student account.</p></div>
-  </section>
-  <div class="footer">ONEWORLD · LEARNING WITHOUT LIMITS · Keep exploring.</div>
+<section id="calendarPage" class="hidden">
+<div class="eyebrow">CONSISTENCY BUILDS UNDERSTANDING</div><h2>Your learning calendar</h2><p>See the days you completed at least one lesson.</p>
+<div class="card"><div class="calhead"><button onclick="changeMonth(-1)">‹</button><b id="bigMonth"></b><button onclick="changeMonth(1)">›</button></div><div class="calgrid" id="bigCal"></div></div>
+<div class="stats"><div class="stat"><span>Active days this month</span><strong id="monthDays">0</strong></div><div class="stat"><span>Current streak</span><strong id="calStreak">0</strong></div></div>
+</section>
+
+<section id="leaderboard" class="hidden">
+<div class="eyebrow">LEARN TOGETHER, GROW TOGETHER</div><h2>World leaderboard 🌍</h2>
+<p>Compare learning XP with students using ONEWORLD around the world.</p>
+<div class="card"><h3>Local learning profile</h3><p class="small">Your nickname is stored on this device. Do not enter personal information.</p>
+<div class="row"><input class="search" style="flex:1;margin:4px 0" id="nickname" maxlength="20" placeholder="Choose a nickname"><button class="btn" onclick="saveNickname()">Save nickname</button></div>
+<div id="leaderStatus" class="notice">This version stores your score locally. A real global leaderboard requires a secure online database.</div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Your score</h3><table><thead><tr><th>Nickname</th><th>XP</th><th>Lessons</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+</section>
+<footer>ONEWORLD · LEARNING WITHOUT LIMITS · Keep exploring.</footer>
 </main>
 </div>
 
 <script>
-const subjects = [
-{name:"Mathematics",icon:"∑",type:"math",desc:"Numbers, algebra, geometry, measurement and problem-solving.",topics:"Number systems,Place value,Factors and multiples,Prime numbers,Fractions,Decimals,Percentages,Ratios and proportion,Integers,Exponents and powers,Algebraic expressions,Like terms,Linear equations,Equations with brackets,Word problems,Sequences and patterns,Angles,Triangles,Area and perimeter,Volume"},
-{name:"English",icon:"Aa",type:"language",desc:"Grammar, reading, writing, vocabulary and communication.",topics:"Parts of speech,Nouns and pronouns,Verbs and tenses,Subject-verb agreement,Adjectives and adverbs,Prepositions,Conjunctions,Active and passive voice,Direct and indirect speech,Sentence types,Sentence structure,Punctuation,Comprehension,Main idea and details,Inference,Paragraph writing,Essay writing,Letter writing,Story writing,Summary writing"},
-{name:"Urdu",icon:"ا",type:"language",desc:"اردو قواعد، فہم، تحریر اور ادب۔",topics:"اسم اور اس کی اقسام,فعل اور اس کی اقسام,ضمیر,صفت,واحد اور جمع,مذکر اور مؤنث,متضاد الفاظ,مترادف الفاظ,محاورے,ضرب الامثال,جملوں کی اقسام,رموز اوقاف,فہم عبارت,مرکزی خیال,خلاصہ نویسی,مضمون نویسی,خط نویسی,کہانی نویسی,درخواست نویسی,شاعری کی بنیادی سمجھ"},
-{name:"General Science",icon:"⚛",type:"science",desc:"Explore the natural world through observation and evidence.",topics:"Scientific method,Living and non-living things,States of matter,Changes in matter,Mixtures and solutions,Forces and motion,Energy forms,Heat and temperature,Light and shadows,Sound,Electricity,Magnetism,Cells and organisms,Human body systems,Plants and photosynthesis,Ecosystems,Food chains,Earth and space,Weather and climate,Scientific measurements"},
-{name:"Physics",icon:"◉",type:"science",desc:"Understand motion, forces, energy, waves and the universe.",topics:"Physical quantities,SI units,Measurement,Distance and displacement,Speed and velocity,Acceleration,Motion graphs,Newton's laws,Forces and friction,Mass and weight,Work and energy,Power,Pressure,Density,Heat transfer,Reflection,Refraction,Sound waves,Electric circuits,Magnetism"},
-{name:"Chemistry",icon:"⚗",type:"science",desc:"Study atoms, elements, reactions and materials.",topics:"Atoms and molecules,Elements and compounds,Mixtures,Atomic structure,Protons neutrons electrons,Periodic table,Groups and periods,Metals and non-metals,Chemical symbols,Chemical formulae,Chemical equations,Physical and chemical changes,Acids and bases,pH scale,Salts,Solutions,Separation techniques,States of matter,Chemical bonding,Conservation of mass"},
-{name:"Biology",icon:"♧",type:"science",desc:"Discover living organisms, cells, ecosystems and life processes.",topics:"Characteristics of life,Cell structure,Plant and animal cells,Cell organelles,Tissues and organs,Human digestive system,Respiratory system,Circulatory system,Nervous system,Skeletal system,Muscles and movement,Reproduction,Plant reproduction,Photosynthesis,Respiration,Food webs,Adaptation,Classification,Microorganisms,Health and disease"},
-{name:"Computer Science",icon:"⌘",type:"computing",desc:"Learn computational thinking, programming and digital systems.",topics:"What is computing,Hardware and software,Input and output devices,Operating systems,Data and information,Number systems,Binary numbers,Algorithms,Flowcharts,Pseudocode,Variables and data types,Input and output,Conditions,Loops,Functions,Lists and arrays,Debugging,HTML basics,CSS basics,JavaScript basics"},
-{name:"ICT",icon:"▣",type:"computing",desc:"Use digital tools safely, creatively and effectively.",topics:"Digital devices,Computer components,File management,Word processing,Spreadsheets,Spreadsheet formulas,Presentations,Databases,Internet basics,Search strategies,Email communication,Cloud storage,Networks,Websites,Digital citizenship,Cybersecurity,Passwords and privacy,Online collaboration,Accessibility tools,Digital footprints"},
-{name:"History",icon:"⌛",type:"social",desc:"Understand people, events, civilizations and historical change.",topics:"What is history,Historical sources,Timelines,Ancient civilizations,Mesopotamia,Ancient Egypt,Indus Valley Civilization,Ancient China,Ancient Greece,Roman civilization,The rise of Islam,Umayyad Caliphate,Abbasid Caliphate,Muhammad bin Qasim,Trade routes,Marco Polo,Medieval societies,The Renaissance,Colonialism,Historical cause and effect"},
-{name:"Geography",icon:"🌍",type:"social",desc:"Explore places, environments, maps, people and landscapes.",topics:"What is geography,Continents and oceans,Map skills,Map symbols,Latitude and longitude,Scale and distance,Weather and climate,Climate zones,Rivers and drainage,Mountains and plains,Deserts,Earthquakes,Volcanoes,Population,Migration,Settlement,Resources,Agriculture,Industries,Environmental change"},
-{name:"Pakistan Studies",icon:"☾",type:"social",desc:"Explore Pakistan's geography, history, society and development.",topics:"Geography of Pakistan,Provinces and territories,Physical features,Rivers of Pakistan,Climate of Pakistan,Natural resources,Agriculture,Industries,Population and society,Languages and culture,Indus Valley heritage,Muslim reform movements,Two-Nation Theory,Important leaders,The Pakistan Movement,Lahore Resolution,Independence in 1947,Constitutional development,Citizenship,National identity"},
-{name:"Islamic Studies",icon:"☪",type:"social",desc:"Study Islamic beliefs, history, values and everyday ethics.",topics:"Core beliefs in Islam,Articles of faith,Five pillars of Islam,The Holy Quran,Revelation and compilation,Hadith and Sunnah,Seerah of Prophet Muhammad ﷺ,Life in Makkah,Migration to Madinah,The Madinan community,Honesty and trust,Respect for parents,Kindness and compassion,Justice in Islam,Charity and Zakat,Prayer and discipline,Fasting and self-control,Islamic history,Muslim contributions,Good character"},
-{name:"Civics",icon:"⚖",type:"social",desc:"Understand citizenship, rights, responsibilities and government.",topics:"What is civics,Citizenship,Rights and responsibilities,Human rights,Constitution,Rule of law,Democracy,Elections,Parliament,Government branches,Local government,Public services,Community participation,Equality and fairness,Justice system,National identity,Media literacy,Conflict resolution,Public policy,Responsible citizenship"},
-{name:"Economics",icon:"◈",type:"commerce",desc:"Explore choices, resources, markets and economic decisions.",topics:"What is economics,Needs and wants,Scarcity,Opportunity cost,Factors of production,Goods and services,Supply,Demand,Market equilibrium,Competition,Consumers and producers,Budgeting,Saving and spending,Money and banking,Inflation,Unemployment,Trade,Imports and exports,Taxes,Role of government"},
-{name:"Business Studies",icon:"▤",type:"commerce",desc:"Learn how organisations work and how ideas become businesses.",topics:"What is business,Types of businesses,Entrepreneurship,Business ideas,Market research,Customers and needs,Products and services,Marketing,The marketing mix,Branding,Customer service,Business costs,Revenue and profit,Business plans,Production,Human resources,Operations,Ethical business,Competition,Business growth"},
-{name:"Accounting",icon:"▧",type:"commerce",desc:"Understand financial records, transactions and statements.",topics:"Purpose of accounting,Accounting terms,Assets and liabilities,Capital and drawings,Income and expenses,Accounting equation,Double-entry bookkeeping,Debit and credit,Source documents,Journal entries,Ledgers,Trial balance,Cash book,Sales and purchases,Profit and loss,Income statement,Balance sheet,Depreciation,Bank reconciliation,Financial accuracy"},
-{name:"Statistics",icon:"▥",type:"math",desc:"Collect, organise, analyse and interpret data.",topics:"What is statistics,Types of data,Data collection,Sampling,Frequency tables,Tally charts,Bar graphs,Line graphs,Pie charts,Histograms,Mean,Median,Mode,Range,Quartiles,Probability basics,Comparing data,Outliers,Interpreting graphs,Drawing conclusions"},
-{name:"Environmental Science",icon:"♻",type:"science",desc:"Understand ecosystems, sustainability and environmental challenges.",topics:"Environment and ecosystems,Food chains,Food webs,Biodiversity,Habitat loss,Deforestation,Pollution,Air pollution,Water pollution,Soil pollution,Climate change,Global warming,Greenhouse effect,Renewable energy,Non-renewable resources,Water conservation,Waste management,Recycling,Sustainable development,Conservation"},
-{name:"Art & Design",icon:"✎",type:"arts",desc:"Explore visual communication, creativity and design principles.",topics:"Elements of art,Line,Shape and form,Colour theory,Texture,Space and perspective,Value and shading,Composition,Balance and contrast,Pattern and rhythm,Proportion,Drawing techniques,Painting techniques,Printmaking,Typography,Graphic design,Visual storytelling,Design process,Creative research,Art critique"},
-{name:"Life Skills",icon:"✧",type:"life",desc:"Build practical skills for learning, communication and everyday life.",topics:"Goal setting,Time management,Study planning,Active listening,Communication,Teamwork,Problem-solving,Critical thinking,Decision-making,Creativity,Digital responsibility,Online safety,Financial literacy,Budget planning,Healthy routines,Resilience,Self-reflection,Presentation skills,Research skills,Learning how to learn"}
+const topicSets = {
+"Mathematics":"Place Value|Whole Numbers|Addition|Subtraction|Multiplication|Division|Factors|Multiples|Prime Numbers|HCF and LCM|Fractions|Equivalent Fractions|Comparing Fractions|Adding Fractions|Subtracting Fractions|Multiplying Fractions|Dividing Fractions|Decimals|Decimal Operations|Percentages|Percentage Increase and Decrease|Ratio|Proportion|Rates|Negative Numbers|Integers|Order of Operations|Powers and Indices|Square Numbers|Square Roots|Algebraic Expressions|Simplifying Expressions|Substitution|Expanding Brackets|Factorisation|Linear Equations|Two-Step Equations|Inequalities|Sequences|Coordinate Geometry|Angles|Triangles|Quadrilaterals|Polygons|Perimeter|Area|Volume|Symmetry|Statistics and Averages|Probability",
+"English":"Parts of Speech|Nouns|Pronouns|Verbs|Adjectives|Adverbs|Prepositions|Conjunctions|Articles|Subject and Predicate|Simple Sentences|Compound Sentences|Complex Sentences|Punctuation|Capitalisation|Tenses|Present Tense|Past Tense|Future Tense|Active and Passive Voice|Direct and Indirect Speech|Vocabulary Building|Synonyms and Antonyms|Reading Comprehension|Paragraph Writing",
+"Urdu":"اسم|فعل|حرف|واحد اور جمع|مذکر اور مونث|متضاد الفاظ|ہم معنی الفاظ|مترادف الفاظ|محاورے|ضرب الامثال|جملے کی اقسام|اسم معرفہ اور نکرہ|ضمیر|صفت|زمانہ|فعل لازم اور متعدی|رموز اوقاف|درست املا|فہم عبارت|خلاصہ نویسی|مضمون نویسی|خط نویسی|کہانی نویسی|شاعری کی بنیادی باتیں|نثر کی بنیادی باتیں",
+"General Science":"Scientific Method|Observation|Measurement|Laboratory Safety|States of Matter|Solids|Liquids|Gases|Particle Theory|Changes of State|Mixtures|Solutions|Separating Mixtures|Forces|Energy|Heat|Light|Sound|Electricity|Magnetism|Living Things|Cells|Ecosystems|Earth and Space|Scientific Investigation",
+"Physics":"Introduction to Physics|Measurement and SI Units|Length and Distance|Speed|Velocity|Acceleration|Distance-Time Graphs|Forces|Gravity|Friction|Mass and Weight|Pressure|Work and Energy|Kinetic Energy|Potential Energy|Energy Transfers|Conservation of Energy|Heat and Temperature|Conduction|Convection|Radiation|Waves|Sound|Light and Reflection|Electricity",
+"Chemistry":"Introduction to Chemistry|States of Matter|Particle Model|Elements|Compounds|Mixtures|Atoms|Protons Neutrons and Electrons|Atomic Number|Periodic Table|Metals and Non-metals|Chemical Symbols|Chemical Formulae|Physical Changes|Chemical Changes|Chemical Reactions|Word Equations|Balancing Equations|Acids and Bases|pH Scale|Neutralisation|Solutions|Solubility|Separation Techniques|Conservation of Mass",
+"Biology":"Characteristics of Living Things|Cells|Animal Cells|Plant Cells|Cell Organelles|Microscopes|Tissues and Organs|Organ Systems|Nutrition|Balanced Diet|Digestive System|Respiration|Gas Exchange|Circulatory System|Blood|The Skeleton|Muscles|Reproduction in Plants|Pollination|Seed Dispersal|Photosynthesis|Food Chains|Food Webs|Habitats|Ecosystems",
+"Computer Science":"What is Computer Science|Hardware|Software|Input Devices|Output Devices|Storage Devices|Operating Systems|Files and Folders|Computer Networks|The Internet|Websites and Browsers|Algorithms|Flowcharts|Pseudocode|Programming Languages|Variables|Data Types|Input and Output|Selection|Iteration|Functions|Debugging|Binary Numbers|Cybersecurity|Artificial Intelligence",
+"ICT":"Digital Devices|Computer Components|Using Software|Word Processing|Spreadsheets|Presentations|Databases|File Management|Internet Research|Search Engines|Email|Digital Communication|Cloud Storage|Online Collaboration|Digital Citizenship|Privacy|Passwords|Cyber Safety|Copyright|Multimedia|Image Editing|Audio Editing|Video Editing|Web Design|Technology in Society",
+"History":"What is History|Historical Sources|Ancient Civilizations|Ancient Egypt|Indus Valley Civilization|Mesopotamia|Ancient Greece|Ancient Rome|The Silk Road|Early Islamic Civilization|The Rashidun Caliphate|The Umayyad Caliphate|The Abbasid Caliphate|Muhammad bin Qasim|The Delhi Sultanate|The Mughal Empire|The Age of Exploration|The Renaissance|The Industrial Revolution|Colonialism|The American Revolution|The French Revolution|World War I|World War II|Historical Timelines",
+"Geography":"The Earth|Continents and Oceans|Latitude and Longitude|Maps and Map Symbols|Scale and Direction|Weather and Climate|The Water Cycle|Rivers|River Features|Erosion and Deposition|Meanders and Oxbow Lakes|Floodplains|Deltas|Glaciers|Mountains|Volcanoes|Earthquakes|Plate Tectonics|Natural Resources|Population|Settlement|Agriculture|Urbanisation|The Indus River|Environmental Change",
+"Pakistan Studies":"Geography of Pakistan|Provinces of Pakistan|Major Cities|The Indus River|Mountain Ranges|Climate of Pakistan|Natural Resources|Agriculture|Industry|Population|Languages|Cultural Heritage|Early Civilizations|Indus Valley Civilization|Arrival of Islam|Muhammad bin Qasim|Mughal Period|British Rule|War of Independence 1857|Pakistan Movement|Quaid-e-Azam|Allama Iqbal|Creation of Pakistan|Constitution|National Symbols",
+"Islamic Studies":"Belief in Allah|The Five Pillars|Shahadah|Salah|Zakat|Sawm|Hajj|The Holy Quran|Revelation|Life of Prophet Muhammad ﷺ|Makkah|Madinah|Hijrah|The Early Muslim Community|Good Character|Honesty|Kindness|Respect for Parents|Rights of Neighbours|Charity|Islamic History|The Rightly Guided Caliphs|Mosques|Islamic Contributions|Moral Responsibility",
+"Civics":"Citizenship|Rights and Responsibilities|Community|Government|Democracy|Constitution|Rule of Law|Elections|Parliament|Executive|Judiciary|Local Government|Public Services|Human Rights|Equality|Justice|Law and Order|National Identity|Community Participation|Leadership|Public Opinion|Media Literacy|Conflict Resolution|Volunteering|Responsible Citizenship",
+"Economics":"What is Economics|Needs and Wants|Scarcity|Opportunity Cost|Goods and Services|Factors of Production|Natural Resources|Labour|Capital|Entrepreneurship|Supply|Demand|Market Equilibrium|Prices|Competition|Consumers|Producers|Trade|Imports and Exports|Money|Saving|Budgeting|Banks|Inflation|Economic Growth",
+"Business Studies":"What is Business|Types of Business|Entrepreneurs|Business Ideas|Business Objectives|Goods and Services|Customers|Market Research|Marketing|Advertising|Branding|Product Development|Business Costs|Revenue|Profit and Loss|Budgeting|Business Finance|Employees|Teamwork|Customer Service|Competition|E-commerce|Business Ethics|Business Planning|Innovation",
+"Accounting":"Introduction to Accounting|Assets|Liabilities|Capital|Income|Expenses|Revenue|Transactions|Source Documents|Double Entry|Debit and Credit|Ledgers|Journals|Trial Balance|Cash Book|Petty Cash|Bank Reconciliation|Income Statement|Balance Sheet|Profit|Loss|Depreciation|Inventory|Accounts Receivable|Accounts Payable",
+"Statistics":"Introduction to Statistics|Data|Types of Data|Primary Data|Secondary Data|Data Collection|Surveys|Tables|Frequency Tables|Bar Charts|Line Graphs|Pie Charts|Pictograms|Mean|Median|Mode|Range|Comparing Data|Probability|Sample Space|Events|Outcomes|Averages|Interpreting Graphs|Data Presentation",
+"Environmental Science":"What is the Environment|Natural Ecosystems|Biodiversity|Food Chains|Food Webs|Habitats|Adaptation|Deforestation|Climate Change|Global Warming|Greenhouse Effect|Air Pollution|Water Pollution|Land Pollution|Plastic Waste|Recycling|Renewable Energy|Solar Energy|Wind Energy|Water Conservation|Soil Conservation|Sustainable Agriculture|Endangered Species|Conservation|Sustainable Development",
+"Art & Design":"Elements of Art|Line|Shape|Form|Colour|Texture|Space|Value|Principles of Design|Balance|Contrast|Emphasis|Pattern|Rhythm|Unity|Drawing|Painting|Sketching|Perspective|Composition|Printmaking|Sculpture|Digital Art|Visual Storytelling|Creative Process",
+"Life Skills":"Self Awareness|Goal Setting|Time Management|Study Skills|Problem Solving|Critical Thinking|Decision Making|Communication|Active Listening|Teamwork|Leadership|Empathy|Respect|Responsibility|Digital Citizenship|Online Safety|Financial Literacy|Budgeting|Healthy Habits|Organisation|Resilience|Creativity|Conflict Resolution|Public Speaking|Growth Mindset"
+};
+
+const icons=["📐","📚","📝","🔬","⚡","🧪","🌱","💻","🌐","🏛️","🌍","🇵🇰","☪️","⚖️","📈","💼","🧾","📊","🌿","🎨","✨"];
+const descriptions=[
+"Numbers, patterns, shapes and logical thinking.",
+"Develop communication, reading and writing skills.",
+"زبان، قواعد، مطالعہ اور تحریر سیکھیں۔",
+"Discover the principles of science and the natural world.",
+"Discover energy, forces, matter and the universe.",
+"Explore atoms, elements, reactions and materials.",
+"Understand living things and the systems that support life.",
+"Build digital skills and understand technology.",
+"Learn how information technology shapes our world.",
+"Explore civilizations, people and events from the past.",
+"Learn about Earth's landscapes, people and environments.",
+"Discover Pakistan's history, geography and identity.",
+"Learn Islamic teachings, values and history.",
+"Understand citizenship, rights and responsibilities.",
+"Understand money, markets and how choices shape society.",
+"Explore entrepreneurship, organisations and business.",
+"Learn how financial information is recorded and understood.",
+"Understand data, patterns and statistical reasoning.",
+"Understand nature and how to protect our planet.",
+"Explore creativity, visual communication and design.",
+"Build practical skills for learning and everyday life."
 ];
 
-const totalTopics = subjects.reduce((sum,s)=>sum+s.topics.split(",").length,0);
-const icons = {};
-let currentSubject=null,currentTopic=null;
-let state = JSON.parse(localStorage.getItem("oneworld_progress")||'{"done":[],"explored":[],"days":[]}');
-function save(){localStorage.setItem("oneworld_progress",JSON.stringify(state));updateStats()}
-function updateStats(){
- document.getElementById("completedStat").textContent=state.done.length;
- document.getElementById("exploredStat").textContent=state.explored.length;
- document.getElementById("topicsStat").textContent=totalTopics;
- document.getElementById("progressCompleted").textContent=state.done.length;
- document.getElementById("progressSubjects").textContent=state.explored.length;
- const streak=calculateStreak();
- document.getElementById("streakStat").textContent=streak;
- document.getElementById("progressStreak").textContent=streak;
- renderProgress();
+const subjects=Object.keys(topicSets).map((name,i)=>({
+ name,icon:icons[i],desc:descriptions[i],topics:topicSets[name].split("|")
+}));
+
+let state;
+try{state=JSON.parse(localStorage.getItem("ow_advanced")||"{}")}catch(e){state={}}
+state.xp??=0;state.done??=[];state.days??=[];state.nickname??="";
+let currentSubject=null,currentTopic=null,quizPassed=false,calDate=new Date();
+
+function save(){localStorage.setItem("ow_advanced",JSON.stringify(state));updateStats();renderCalendar()}
+function today(){return new Date().toLocaleDateString("en-CA")}
+function dateObj(s){let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function activeDates(){return [...new Set(state.days)]}
+function streak(){
+ let days=activeDates(),set=new Set(days),d=new Date(),key=today();
+ if(!set.has(key)){d.setDate(d.getDate()-1);key=d.toLocaleDateString("en-CA")}
+ let n=0;while(set.has(key)){n++;d.setDate(d.getDate()-1);key=d.toLocaleDateString("en-CA")}return n;
 }
-function calculateStreak(){
- const dates=[...new Set(state.days)].sort();
- if(!dates.length)return 0;
- let count=0,day=new Date();day.setHours(0,0,0,0);
- for(let i=0;i<365;i++){
-  const key=day.toISOString().slice(0,10);
-  if(dates.includes(key)){count++;day.setDate(day.getDate()-1)}
-  else if(i===0){day.setDate(day.getDate()-1)}
-  else break;
- }
+function weekCount(){
+ let now=new Date(),count=0;
+ for(let i=0;i<7;i++){let d=new Date(now);d.setDate(now.getDate()-i);if(state.days.includes(d.toLocaleDateString("en-CA")))count++}
  return count;
 }
-function markActiveDay(){
- const key=new Date().toISOString().slice(0,10);
- if(!state.days.includes(key))state.days.push(key);
- save();
+function bestStreak(){
+ let days=activeDates().sort(),best=0,run=0,prev=null;
+ days.forEach(s=>{let d=dateObj(s);if(prev&&(d-prev)===86400000)run++;else run=1;best=Math.max(best,run);prev=d});
+ return best;
 }
-function showPage(page){
- ["homePage","subjectsPage","lessonPage","statsPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
- document.getElementById(page+"Page").classList.remove("hidden");
- document.getElementById("crumb").textContent=({home:"Overview",subjects:"All Subjects",lesson:"Learning",stats:"My Progress"})[page];
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="stats")renderProgress();
- window.scrollTo(0,0);
+function updateStats(){
+ document.getElementById("xpTop").textContent=state.xp+" XP";
+ ["xpStat","pXP"].forEach(id=>document.getElementById(id).textContent=state.xp);
+ ["doneStat","pDone"].forEach(id=>document.getElementById(id).textContent=state.done.length);
+ ["streakStat","pStreak"].forEach(id=>document.getElementById(id).textContent=streak());
+ document.getElementById("weekStat").textContent=weekCount()+"/7";
+ document.getElementById("pBest").textContent=bestStreak();
 }
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function subjectCard(s){
- const count=s.topics.split(",").length;
- const done=state.done.filter(x=>x.startsWith(s.name+"|")).length;
- return `<div class="subject-card" onclick="openSubject('${s.name.replace(/'/g,"\\'")}')">
- <div class="subject-top"><div class="subject-icon">${s.icon}</div><div class="subject-count">${count} topics</div></div>
- <h3>${s.name}</h3><p>${s.desc}</p>
- <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,done/count*100)}%"></div></div>
- </div>`;
-}
-function renderSubjects(target,filter=""){
- const q=filter.toLowerCase();
- const found=subjects.filter(s=>s.name.toLowerCase().includes(q)||s.topics.toLowerCase().includes(q));
- document.getElementById(target).innerHTML=found.length?found.map(subjectCard).join(""):'<div class="empty">No matching subjects found.</div>';
-}
-function openSubject(name){
- currentSubject=subjects.find(s=>s.name===name);
- if(!currentSubject)return;
- if(!state.explored.includes(name))state.explored.push(name);
- save();
- document.getElementById("subjectHeading").textContent=currentSubject.icon+"  "+name;
- document.getElementById("subjectDescription").textContent=currentSubject.desc;
- document.getElementById("topicButtons").innerHTML=currentSubject.topics.split(",").map((t,i)=>{
-  const key=name+"|"+t;
-  return `<button class="topic-item ${state.done.includes(key)?"done":""}" onclick="openTopic(${i})">${String(i+1).padStart(2,"0")} · ${t}</button>`;
- }).join("");
- document.getElementById("lessonContent").innerHTML='<div class="empty">Choose a topic from the left to start learning.</div>';
- showPage("lesson");
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function makeLesson(subject,topic){
- const type=subject.type;
- if(type==="math")return mathLesson(topic);
- if(type==="language")return languageLesson(subject.name,topic);
- if(type==="science")return scienceLesson(subject.name,topic);
- if(type==="computing")return computingLesson(topic);
- if(type==="commerce")return commerceLesson(subject.name,topic);
- if(type==="social")return socialLesson(subject.name,topic);
- if(type==="arts")return artsLesson(topic);
- return lifeLesson(topic);
-}
-function mathLesson(topic){
- let example,steps,answer,explain;
- const t=topic.toLowerCase();
- if(t.includes("like terms")){
-  explain="Like terms have the same variable raised to the same power. You can add or subtract their coefficients, but you keep the variable part.";
-  example="Simplify: 5x + 3x − 2x";
-  steps=["Identify the x terms: 5x, 3x and −2x.","Add their coefficients: 5 + 3 − 2 = 6.","Keep the variable x.","The simplified expression is 6x."];
-  answer="6x";
- }else if(t.includes("equation")||t.includes("algebra")){
-  explain="An equation says that two expressions have equal values. Your goal is to isolate the unknown while doing the same operation to both sides.";
-  example="Solve: 3x + 5 = 20";
-  steps=["Subtract 5 from both sides: 3x = 20 − 5.","Simplify: 3x = 15.","Divide both sides by 3: x = 15 ÷ 3.","Check: 3(5) + 5 = 20, which is true."];
-  answer="x = 5";
- }else if(t.includes("fraction")){
-  explain="A fraction represents part of a whole. When adding fractions, first make their denominators the same.";
-  example="Calculate: 1/4 + 2/4";
-  steps=["The denominators are already equal.","Add the numerators: 1 + 2 = 3.","Keep the denominator 4.","The result is 3/4."];
-  answer="3/4";
- }else if(t.includes("percentage")){
-  explain="A percentage means a number out of 100. To find a percentage of an amount, convert the percentage into a decimal and multiply.";
-  example="Find 20% of 150.";
-  steps=["Convert 20% to a decimal: 20 ÷ 100 = 0.2.","Multiply by the amount: 0.2 × 150.","Calculate: 0.2 × 150 = 30."];
-  answer="30";
- }else if(t.includes("ratio")||t.includes("proportion")){
-  explain="A ratio compares quantities. Simplify a ratio by dividing every part by the same common factor.";
-  example="Simplify the ratio 12:8.";
-  steps=["Find a common factor of 12 and 8. The greatest is 4.","Divide 12 by 4 to get 3.","Divide 8 by 4 to get 2.","Write the simplified ratio as 3:2."];
-  answer="3:2";
- }else if(t.includes("area")||t.includes("perimeter")){
-  explain="Measurement problems become easier when you identify the correct formula, substitute the known values and calculate carefully.";
-  example="A rectangle is 8 cm long and 5 cm wide. Find its area.";
-  steps=["Use the area formula: length × width.","Substitute: 8 × 5.","Multiply: 8 × 5 = 40.","Include square units: 40 cm²."];
-  answer="40 cm²";
- }else if(t.includes("mean")||t.includes("average")){
-  explain="The mean is the total of all values divided by the number of values.";
-  example="Find the mean of 4, 6 and 8.";
-  steps=["Add the values: 4 + 6 + 8 = 18.","Count the values: there are 3.","Divide the total by the count: 18 ÷ 3 = 6."];
-  answer="6";
- }else if(t.includes("speed")){
-  explain="Speed tells us how much distance is travelled in a certain amount of time.";
-  example="A car travels 120 km in 2 hours. Find its average speed.";
-  steps=["Use speed = distance ÷ time.","Substitute: 120 ÷ 2.","Calculate: 120 ÷ 2 = 60.","Write the unit: 60 km/h."];
-  answer="60 km/h";
- }else{
-  explain=`In ${topic}, start by identifying what the question gives you and what it asks you to find. Choose the correct rule or formula, substitute the known values, and check whether your answer makes sense.`;
-  example="A student has 24 items and shares them equally among 6 people. How many does each person get?";
-  steps=["Identify the total: 24 items.","Identify the number of equal groups: 6.","Divide: 24 ÷ 6 = 4.","Check: 6 × 4 = 24."];
-  answer="4 items per person";
- }
- return {explain,example,steps,answer};
-}
-function languageLesson(subject,topic){
- const isUrdu=subject==="Urdu";
- const example=isUrdu?"مثال: 'علی کتاب پڑھتا ہے۔'":"Example: “The careful student completed the difficult question.”";
- const steps=isUrdu?[
-  "جملے کو غور سے پڑھیں۔",
-  "اس میں مطلوبہ لفظ یا خیال تلاش کریں۔",
-  "دیکھیں کہ لفظ جملے میں کیا کام کر رہا ہے۔",
-  "اپنے جواب کو پورے جملے کے ساتھ دوبارہ پڑھ کر جانچیں۔"
- ]:[
-  "Read the sentence once to understand its meaning.",
-  `Look for the part connected to ${topic.toLowerCase()}.`,
-  "Identify the role it plays in the sentence.",
-  "Explain your choice and check that it fits the meaning."
- ];
- return {explain:`${topic} is best learned by understanding how language works in a real sentence. Read carefully, identify the important words, and explain why they are used.`,example,steps,answer:isUrdu?"جملے کا مطلب اور الفاظ کے کام کو سمجھ کر جواب دیں۔":"The answer depends on identifying the correct language feature and explaining its role in the sentence."};
-}
-function scienceLesson(subject,topic){
- let example,steps,answer;
- if(topic.toLowerCase().includes("speed")||topic.toLowerCase().includes("motion")){
-  example="A cyclist travels 60 metres in 10 seconds. What is the average speed?";
-  steps=["Write the formula: speed = distance ÷ time.","Substitute the values: 60 ÷ 10.","Calculate: 60 ÷ 10 = 6.","Add the correct unit: metres per second."];
-  answer="6 m/s";
- }else if(topic.toLowerCase().includes("density")){
-  example="An object has a mass of 100 g and a volume of 20 cm³. Find its density.";
-  steps=["Use density = mass ÷ volume.","Substitute: 100 ÷ 20.","Calculate: 5.","Write the unit: g/cm³."];
-  answer="5 g/cm³";
- }else if(topic.toLowerCase().includes("force")){
-  example="A 2 kg object accelerates at 3 m/s². Find the resultant force.";
-  steps=["Use Newton's second law: force = mass × acceleration.","Substitute: 2 × 3.","Multiply: 2 × 3 = 6.","The force is measured in newtons."];
-  answer="6 N";
- }else if(topic.toLowerCase().includes("electric")||topic.toLowerCase().includes("circuit")){
-  example="A 12 V battery is connected across a 4 Ω resistor. Find the current.";
-  steps=["Use Ohm's law: V = I × R.","Rearrange to get I = V ÷ R.","Substitute: I = 12 ÷ 4.","Calculate the current."];
-  answer="3 A";
- }else{
-  example=`A student investigates ${topic.toLowerCase()} by comparing two conditions. What should they do to make the test fair?`;
-  steps=["Ask one clear scientific question.","Change only the factor being investigated.","Keep other important conditions the same.","Record observations and measurements.","Use the evidence to form a conclusion."];
-  answer="Change one variable, control the others, record evidence and draw a conclusion.";
- }
- return {explain:`${topic} is part of ${subject}. Scientific understanding comes from explaining what happens, identifying why it happens, and supporting your explanation with observations or evidence.`,example,steps,answer};
-}
-function computingLesson(topic){
- const example="A program needs to decide whether a student has passed. The pass mark is 50.";
- const steps=["Store the student's mark in a variable, for example mark = 65.","Compare the mark with 50 using a condition: mark >= 50.","If the condition is true, display “Pass”.","Otherwise, display “Try again”.","Test the program with 65 and then with 40."];
- return {explain:`${topic} is easier to understand when you connect the idea to a task a computer needs to perform. Break the task into small steps, identify the information needed, and test the result.`,example,steps,answer:"For a mark of 65, the condition 65 >= 50 is true, so the program displays “Pass”."};
-}
-function commerceLesson(subject,topic){
- let example,steps,answer;
- if(subject==="Accounting"){
-  example="A business buys equipment for Rs. 10,000 in cash. What happens to the accounts?";
-  steps=["Equipment is an asset, so the equipment account increases by Rs. 10,000.","Cash is also an asset, but it decreases by Rs. 10,000.","Record the increase and decrease using the correct debit and credit entries.","Check that the accounting equation remains balanced."];
-  answer="Debit Equipment Rs. 10,000; credit Cash Rs. 10,000.";
- }else{
-  example="A student sells 10 notebooks for Rs. 100 each. The notebooks cost Rs. 60 each. Find the total profit before other expenses.";
-  steps=["Calculate revenue: 10 × Rs. 100 = Rs. 1,000.","Calculate total cost: 10 × Rs. 60 = Rs. 600.","Subtract cost from revenue: Rs. 1,000 − Rs. 600.","The difference is the profit before other expenses."];
-  answer="Rs. 400";
- }
- return {explain:`${topic} is a key idea in ${subject}. To apply it, identify the people or organisation involved, the resources or money involved, and the decision being made.`,example,steps,answer};
-}
-function socialLesson(subject,topic){
- const example=`A community is studying the issue of ${topic.toLowerCase()}. How can it reach a well-supported conclusion?`;
- const steps=["Define the issue clearly and identify the question being investigated.","Gather information from reliable sources, such as textbooks, maps, records or official reports.","Separate facts from opinions and compare different viewpoints.","Use the evidence to explain causes, effects or possible solutions.","Write a conclusion that directly answers the question."];
- return {explain:`${topic} helps us understand people, places, events and societies. A strong answer uses accurate information, explains connections, and supports conclusions with evidence.`,example,steps,answer:"A strong conclusion is based on reliable evidence, considers relevant viewpoints and answers the original question."};
-}
-function artsLesson(topic){
- const example="Imagine you are designing a poster for a school reading event.";
- const steps=["Decide the message: encourage students to read.","Choose a clear focal point, such as a large book illustration.","Use colour and contrast so the main message stands out.","Arrange the text so the most important information is easiest to notice.","Review the design and improve anything that is unclear."];
- return {explain:`${topic} combines creative choices with communication. Good design begins with a purpose, uses visual elements deliberately, and is reviewed to see whether it communicates the intended message.`,example,steps,answer:"A successful design communicates its purpose clearly and uses its visual elements intentionally."};
-}
-function lifeLesson(topic){
- const example="You have a school project due in three days and several smaller tasks to complete.";
- const steps=["Write down every task that needs to be completed.","Identify the deadline and estimate how long each task will take.","Break the largest task into smaller steps.","Choose a realistic order and schedule time for each step.","Review your progress and adjust the plan if necessary."];
- return {explain:`${topic} is a practical skill. You can improve it by understanding the situation, choosing a sensible method, trying it, and reflecting on what worked.`,example,steps,answer:"A clear plan with small steps, realistic time estimates and regular review makes the task easier to manage."};
-}
-function openTopic(index){
- currentTopic=currentSubject.topics.split(",")[index];
- document.querySelectorAll(".topic-item").forEach((b,i)=>b.classList.toggle("active",i===index));
- const lesson=makeLesson(currentSubject,currentTopic);
- const key=currentSubject.name+"|"+currentTopic;
- document.getElementById("lessonContent").innerHTML=`
- <div class="lesson-kicker">${escapeHtml(currentSubject.name)} · TOPIC ${String(index+1).padStart(2,"0")}</div>
- <h2>${escapeHtml(currentTopic)}</h2>
- <p class="lesson-intro">${escapeHtml(lesson.explain)}</p>
- <div class="lesson-block"><h3>01 / Understand the idea</h3>
- <p>Before solving a question, make sure you understand what the topic is asking you to learn. Read the explanation above, then look at the example below and follow each step.</p></div>
- <div class="lesson-block"><h3>02 / Worked example</h3>
- <div class="example"><strong>QUESTION</strong><p>${escapeHtml(lesson.example)}</p></div>
- <h3 style="margin-top:18px">Step-by-step solution</h3>
- <ol>${lesson.steps.map(s=>`<li>${escapeHtml(s)}</li>`).join("")}</ol>
- <div class="example"><strong>FINAL ANSWER</strong><p class="answer">${escapeHtml(lesson.answer)}</p></div>
- </div>
- <div class="lesson-block"><h3>03 / Check your understanding</h3>
- <p>Explain the method in your own words. Then try a similar question from your textbook or class notes. If your answer is different, compare each step rather than only checking the final answer.</p></div>
- <div class="quiz-box"><h3 style="font-size:13px;margin:0">04 / Quick practice</h3>
- <p style="font-size:11px;color:#c7bfd0">Write one thing you learned from this topic.</p>
- <input id="practiceAnswer" placeholder="Type your explanation here...">
- <button class="primary" onclick="checkPractice()">Check response</button>
- <div id="practiceFeedback" class="feedback"></div>
- </div>
- <div class="lesson-actions">
- <button class="primary" onclick="completeTopic()">✓ Mark lesson complete</button>
- <button class="secondary" onclick="nextTopic()">Next topic →</button>
- </div>`;
-}
-function checkPractice(){
- const val=document.getElementById("practiceAnswer").value.trim();
- const out=document.getElementById("practiceFeedback");
- if(val.length<8){out.textContent="Try writing a little more. Explain the idea in your own words.";out.style.color="var(--orange)"}
- else{out.textContent="Good effort! You have written your own explanation. Compare it with your lesson notes and check that it includes the key idea.";out.style.color="var(--green)"}
-}
-function completeTopic(){
- const key=currentSubject.name+"|"+currentTopic;
- if(!state.done.includes(key))state.done.push(key);
- markActiveDay();
- const topics=currentSubject.topics.split(",");
- const index=topics.indexOf(currentTopic);
- openSubjectRefresh(index);
+function showPage(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ let target=id==="calendar"?"calendarPage":id;
+ document.getElementById(target).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="subjects")renderSubjects();
+ if(id==="topics")renderTopics();
+ if(id==="progress")renderProgress();
+ if(id==="calendar")renderCalendar();
+ if(id==="leaderboard")loadLeaderboard();
  updateStats();
 }
-function openSubjectRefresh(index){
- document.getElementById("topicButtons").innerHTML=currentSubject.topics.split(",").map((t,i)=>{
-  const key=currentSubject.name+"|"+t;
-  return `<button class="topic-item ${state.done.includes(key)?"done":""} ${i===index?"active":""}" onclick="openTopic(${i})">${String(i+1).padStart(2,"0")} · ${t}</button>`;
- }).join("");
- openTopic(index);
+function renderSubjects(){
+ let html=subjects.map((s,i)=>`<div class="subject" onclick="chooseSubject(${i})"><div class="emoji">${s.icon}</div><h3>${s.name}</h3><small>${s.topics.length} topics · ${state.done.filter(x=>x.startsWith(s.name+"|")).length} completed</small></div>`).join("");
+ document.getElementById("allSubjects").innerHTML=html;
+ document.getElementById("homeSubjects").innerHTML=subjects.slice(0,6).map((s,i)=>`<div class="subject" onclick="chooseSubject(${i})"><div class="emoji">${s.icon}</div><h3>${s.name}</h3><small>${s.topics.length} topics</small></div>`).join("");
 }
-function nextTopic(){
- const topics=currentSubject.topics.split(",");
- const next=topics.indexOf(currentTopic)+1;
- if(next<topics.length)openTopic(next);
- else alert("You have reached the end of this subject. Great work!");
+function chooseSubject(i){
+ currentSubject=subjects[i];
+ document.getElementById("subjectTitle").textContent=currentSubject.name;
+ document.getElementById("subjectEyebrow").textContent=currentSubject.icon+" SUBJECT WORLD";
+ document.getElementById("subjectDescription").textContent=currentSubject.desc;
+ document.getElementById("topicSearch").value="";
+ showPage("topics");
 }
-function renderProgress(){
- document.getElementById("subjectProgress").innerHTML=subjects.map(s=>{
-  const total=s.topics.split(",").length;
-  const done=state.done.filter(x=>x.startsWith(s.name+"|")).length;
-  return `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px"><span>${s.name}</span><span style="color:var(--muted)">${done}/${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${done/total*100}%"></div></div></div>`;
- }).join("");
+function renderTopics(){
+ if(!currentSubject)return;
+ let q=(document.getElementById("topicSearch")?.value||"").toLowerCase();
+ let items=currentSubject.topics.filter(t=>t.toLowerCase().includes(q));
+ document.getElementById("topicList").innerHTML=items.map(t=>{
+ let done=state.done.includes(currentSubject.name+"|"+t);
+ return `<div class="topic ${done?"done":""}" onclick="openLesson('${encodeURIComponent(t)}')"><div><b>${t}</b><div class="small muted">${done?"Completed":"Open lesson"}</div></div><span class="pill">${done?"✓ Done":"Learn →"}</span></div>`;
+ }).join("")||"<p>No topics found.</p>";
 }
-function clearSearch(){
- document.getElementById("searchHome").value="";
- renderSubjects("homeSubjects");
-}
-document.getElementById("searchHome").addEventListener("input",e=>renderSubjects("homeSubjects",e.target.value));
-document.getElementById("searchAll").addEventListener("input",e=>renderSubjects("allSubjects",e.target.value));
 
-let calDate=new Date();
-function renderCalendar(){
- const year=calDate.getFullYear(),month=calDate.getMonth();
- document.getElementById("monthName").textContent=calDate.toLocaleString("en",{month:"short",year:"numeric"});
- const first=new Date(year,month,1).getDay();
- const days=new Date(year,month+1,0).getDate();
- const today=new Date();
- let html=["S","M","T","W","T","F","S"].map(x=>`<span>${x}</span>`).join("");
- for(let i=0;i<first;i++)html+="<span></span>";
- for(let d=1;d<=days;d++){
-  const isToday=d===today.getDate()&&month===today.getMonth()&&year===today.getFullYear();
-  html+=`<button class="${isToday?"today":""}" title="${d}">${d}</button>`;
+/* Subject-aware lesson generator */
+function makeLesson(subject,topic){
+ const data={
+ Mathematics:{
+ explanation:`${topic} is a mathematical concept. To solve questions, identify the information given, choose the correct rule or operation, work carefully and check your answer.`,
+ example:`Example: If a question asks you to calculate a value, first write down the numbers and identify what the question wants you to find.`,
+ steps:["Read the question carefully.","Identify the known information.","Choose the mathematical rule or operation.","Substitute the numbers into the rule.","Calculate carefully, showing each step.","Check the result using the original question."],
+ practice:`A student is learning ${topic}. Explain which information you would identify first when solving a related question.`,
+ answer:"Identify the given information and what needs to be found before choosing a method.",
+ solution:"Read the question, list the known values, identify the unknown, and then select the correct mathematical method."
+ },
+ Physics:{
+ explanation:`${topic} is studied in physics to understand how the natural world behaves. Scientists use observations, measurements and scientific models to explain physical events.`,
+ example:`Example: When investigating ${topic}, a scientist makes an observation, records measurements and looks for a pattern that supports an explanation.`,
+ steps:["Identify the physical event or system.","Decide which quantities are relevant.","Record observations and measurements.","Choose an appropriate scientific principle.","Apply the principle to the evidence.","State the result and include suitable units where needed."],
+ practice:`Why are measurements useful when studying ${topic}?`,
+ answer:"They provide evidence that can be compared and used to test an explanation.",
+ solution:"Measurements make observations more precise and help scientists compare results."
+ },
+ Chemistry:{
+ explanation:`${topic} helps explain the composition, properties or changes of substances. Chemistry uses particle models and evidence from experiments to explain materials.`,
+ example:`Example: When studying ${topic}, identify the substance, describe its properties and consider whether a physical or chemical change has occurred.`,
+ steps:["Identify the substance or process.","Describe the starting materials.","Consider the particles involved.","Observe any changes or evidence.","Use chemical vocabulary to explain what happened.","Check whether the explanation agrees with the observations."],
+ practice:`Why do chemists use models when studying ${topic}?`,
+ answer:"Models help explain particles and processes that cannot always be observed directly.",
+ solution:"Models represent the arrangement and behaviour of particles and help explain chemical observations."
+ },
+ Biology:{
+ explanation:`${topic} is part of biology, the study of living organisms. Biological ideas explain how structures and processes help living things survive, grow and interact.`,
+ example:`Example: When studying ${topic}, identify the organism or structure involved and explain how it contributes to life.`,
+ steps:["Identify the organism or biological structure.","Describe its main features.","Explain the process or function.","Connect the process to the organism's needs.","Use a relevant biological example.","Summarise why the topic matters."],
+ practice:`How can learning about ${topic} help us understand living organisms?`,
+ answer:"It explains a structure, process or relationship involved in living things.",
+ solution:"Biology connects structures and processes to how organisms function and survive."
+ },
+ "Computer Science":{
+ explanation:`${topic} is part of computer science, which studies information, algorithms and digital systems. A clear method helps us understand how a computer task works.`,
+ example:`Example: For a task involving ${topic}, identify the input, the instructions or process, and the expected output.`,
+ steps:["Identify the problem or task.","Determine the information needed.","Break the task into smaller steps.","Describe the instructions in the correct order.","Test the process using an example.","Check the output and correct errors."],
+ practice:`Why is it useful to break a problem involving ${topic} into smaller steps?`,
+ answer:"Smaller steps make a problem easier to understand, test and solve.",
+ solution:"Breaking a task down helps identify errors and makes each part easier to manage."
+ },
+ History:{
+ explanation:`${topic} can be studied by examining historical evidence, identifying context and considering causes and consequences. Historians compare sources rather than relying on one unsupported claim.`,
+ example:`Example: To investigate ${topic}, ask what happened, when it happened, who was involved and what evidence supports the account.`,
+ steps:["Identify the event, person or period.","Establish the historical context.","Find relevant primary and secondary sources.","Compare information from different sources.","Identify causes and consequences.","Write a conclusion supported by evidence."],
+ practice:`Why should historians compare different sources when studying ${topic}?`,
+ answer:"Different sources can provide different perspectives and help check reliability.",
+ solution:"Comparing sources helps historians identify agreement, disagreement, bias and missing information."
+ },
+ Geography:{
+ explanation:`${topic} helps geographers understand places, environments and the relationship between people and the Earth. Maps, observations and data provide useful evidence.`,
+ example:`Example: Investigate a place connected to ${topic}. Identify its location, describe its features and explain how people or natural processes affect it.`,
+ steps:["Identify the place or geographical process.","Locate it using a map or geographical description.","Describe the important features.","Explain the physical or human processes involved.","Use an example or evidence.","Summarise the geographical importance."],
+ practice:`Why are maps and observations useful when studying ${topic}?`,
+ answer:"They help show location, patterns and geographical features.",
+ solution:"Maps show spatial relationships, while observations provide evidence about real places."
+ },
+ English:{
+ explanation:`${topic} helps us communicate ideas clearly. Good English uses suitable vocabulary, grammar and structure so that readers and listeners understand the message.`,
+ example:`Example: Create a sentence using the topic ${topic}. Check that its meaning is clear and that the words are used correctly.`,
+ steps:["Understand the purpose of the language skill.","Identify the important rule or feature.","Study a correct example.","Apply the rule to your own sentence.","Check grammar, spelling and punctuation.","Improve the sentence so the meaning is clear."],
+ practice:`Write one example that demonstrates ${topic}.`,
+ answer:"A suitable example should demonstrate the rule correctly and communicate a clear meaning.",
+ solution:"Use the relevant rule, write your example, and check that the sentence follows the rule."
+ },
+ Urdu:{
+ explanation:`${topic} اردو زبان کا ایک اہم موضوع ہے۔ اس کے ذریعے زبان، قواعد، الفاظ اور درست تحریر کو بہتر طور پر سمجھا جا سکتا ہے۔`,
+ example:`مثال: ${topic} سے متعلق ایک جملہ بنائیں اور دیکھیں کہ الفاظ درست اور مطلب واضح ہے یا نہیں۔`,
+ steps:["موضوع کو غور سے پڑھیں۔","اس کے بنیادی اصول کو سمجھیں۔","ایک درست مثال دیکھیں۔","اپنی مثال خود لکھیں۔","املا اور قواعد کی جانچ کریں۔","اپنے جواب کو دوبارہ پڑھیں۔"],
+ practice:`${topic} کی ایک مثال خود لکھیں۔`,
+ answer:"درست جواب میں موضوع کا بنیادی اصول اور ایک مناسب مثال شامل ہونی چاہیے۔",
+ solution:"پہلے اصول سمجھیں، پھر اپنی مثال لکھیں اور املا و قواعد کی جانچ کریں۔"
+ },
+ Economics:{
+ explanation:`${topic} is connected to how people, businesses and societies make choices about resources, money and production.`,
+ example:`Example: Consider a family or business making a decision related to ${topic}. Identify the choices, available resources and possible consequences.`,
+ steps:["Identify the economic decision.","List the available choices.","Identify the resources involved.","Consider the benefits and costs.","Compare the possible outcomes.","Explain the decision using economic ideas."],
+ practice:`Why should people consider costs and benefits when making decisions about ${topic}?`,
+ answer:"Considering costs and benefits helps people compare choices and use resources carefully.",
+ solution:"A decision has possible advantages and disadvantages. Comparing them helps people make informed choices."
+ },
+ "Environmental Science":{
+ explanation:`${topic} is part of environmental science, which studies ecosystems, natural resources and the effects of human activities on the environment.`,
+ example:`Example: Find a local or global example connected to ${topic}. Describe the environmental issue and its possible effects.`,
+ steps:["Identify the environmental topic.","Describe the natural system involved.","Identify relevant causes or influences.","Explain effects on organisms or resources.","Consider evidence and examples.","Suggest a responsible way to protect the environment."],
+ practice:`Give one reason why understanding ${topic} matters for the environment.`,
+ answer:"It helps people understand environmental processes and make more responsible decisions.",
+ solution:"Environmental knowledge helps identify problems, protect ecosystems and use resources sustainably."
  }
- document.getElementById("calendarGrid").innerHTML=html;
+ };
+ const selected=data[subject]||{
+ explanation:`${topic} is an important part of ${subject}. Study its meaning, key ideas, examples and applications. Connect the information to real situations and explain it in your own words.`,
+ example:`Think of a real-world situation related to ${topic}. Identify the main idea, describe what happens and explain why it matters.`,
+ steps:["Read the topic carefully.","Identify its main idea.","Learn the important terms.","Study a relevant example.","Explain how the example connects to the topic.","Summarise what you have learned."],
+ practice:`Explain ${topic} in your own words and give one relevant example.`,
+ answer:`A correct answer should explain the main idea of ${topic} and include a relevant example.`,
+ solution:"Define the topic, describe its important features and support your explanation with an example."
+ };
+ return {...selected};
 }
-document.getElementById("prevMonth").onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};
-document.getElementById("nextMonth").onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
 
-renderSubjects("homeSubjects");
-renderSubjects("allSubjects");
-renderCalendar();
-updateStats();
+/* Special individually written mathematical examples */
+function mathSpecial(topic){
+ const lessons={
+ "Linear Equations":{
+ explanation:"A linear equation contains an unknown variable, usually x. Solving it means finding the value that makes both sides equal. Whatever operation you perform on one side, perform on the other side too.",
+ example:"Solve: 3x + 5 = 20",
+ steps:["Start with 3x + 5 = 20.","Subtract 5 from both sides: 3x = 20 - 5.","Simplify: 3x = 15.","Divide both sides by 3: x = 15 ÷ 3.","Answer: x = 5.","Check: 3(5) + 5 = 15 + 5 = 20. Correct!"],
+ practice:"Solve: 2x + 4 = 14",
+ answer:"x = 5",
+ solution:"Subtract 4 from both sides: 2x = 10. Divide by 2: x = 5. Check: 2(5) + 4 = 14."
+ },
+ "Algebraic Expressions":{
+ explanation:"An algebraic expression contains numbers, variables and operations. Like terms have the same variable raised to the same power, so their coefficients can be combined.",
+ example:"Simplify: 5x + 3x - 2x",
+ steps:["Identify the like terms: 5x, 3x and -2x.","Add their coefficients: 5 + 3 - 2.","Calculate: 8 - 2 = 6.","Keep the variable x.","Answer: 6x."],
+ practice:"Simplify: 7a + 4a - 3a",
+ answer:"8a",
+ solution:"Combine the coefficients: 7 + 4 - 3 = 8. Keep a, giving 8a."
+ },
+ "Simplifying Expressions":{
+ explanation:"Simplifying an expression means writing it in a shorter equivalent form by combining like terms and carrying out valid operations.",
+ example:"Simplify: 4y + 2y - y",
+ steps:["Identify the coefficients: 4, 2 and -1.","Add them: 4 + 2 - 1 = 5.","Keep the variable y.","Answer: 5y."],
+ practice:"Simplify: 8m - 3m + 2m",
+ answer:"7m",
+ solution:"8 - 3 + 2 = 7, so the simplified expression is 7m."
+ },
+ "Substitution":{
+ explanation:"Substitution means replacing a variable with a known number and then calculating the expression.",
+ example:"If x = 4, find 3x + 2.",
+ steps:["Write 3x + 2.","Replace x with 4: 3(4) + 2.","Multiply: 12 + 2.","Add: 14.","Answer: 14."],
+ practice:"If a = 5, find 2a + 7.",
+ answer:"17",
+ solution:"Replace a with 5: 2(5) + 7 = 10 + 7 = 17."
+ },
+ "Fractions":{
+ explanation:"A fraction represents part of a whole. Its numerator is the top number and its denominator is the bottom number.",
+ example:"Find 1/2 + 1/4.",
+ steps:["The denominators are 2 and 4.","Use a common denominator of 4.","Convert 1/2 to 2/4.","Add: 2/4 + 1/4 = 3/4.","Answer: 3/4."],
+ practice:"Calculate 1/3 + 1/3.",
+ answer:"2/3",
+ solution:"The denominators are equal, so add the numerators: 1 + 1 = 2. The answer is 2/3."
+ },
+ "Percentages":{
+ explanation:"A percentage means a number out of 100. To find a percentage of an amount, convert the percentage to a fraction or decimal and multiply.",
+ example:"Find 20% of 150.",
+ steps:["Write 20% as 20/100.","Simplify: 20/100 = 0.2.","Multiply: 0.2 × 150.","Answer: 30."],
+ practice:"Find 10% of 80.",
+ answer:"8",
+ solution:"10% = 0.1. Multiply 80 × 0.1 = 8."
+ },
+ "Area":{
+ explanation:"Area measures the amount of surface inside a two-dimensional shape. It is measured in square units.",
+ example:"Find the area of a rectangle with length 8 cm and width 5 cm.",
+ steps:["Use Area = length × width.","Length = 8 cm.","Width = 5 cm.","Area = 8 × 5 = 40.","Answer: 40 cm²."],
+ practice:"Find the area of a rectangle with length 7 cm and width 3 cm.",
+ answer:"21 cm²",
+ solution:"Area = length × width = 7 × 3 = 21 cm²."
+ },
+ "Speed":{
+ explanation:"Speed measures the distance travelled in a certain amount of time. Speed = distance ÷ time.",
+ example:"A cyclist travels 100 metres in 20 seconds. Find the speed.",
+ steps:["Write the formula: speed = distance ÷ time.","Distance = 100 metres.","Time = 20 seconds.","Speed = 100 ÷ 20.","Answer: 5 m/s."],
+ practice:"A car travels 150 km in 3 hours. Find its average speed.",
+ answer:"50 km/h",
+ solution:"Speed = 150 ÷ 3 = 50 km/h."
+ },
+ "Probability":{
+ explanation:"Probability describes how likely an event is. It ranges from 0 (impossible) to 1 (certain).",
+ example:"A fair coin is tossed. What is the probability of getting heads?",
+ steps:["Possible outcomes are heads and tails.","There are 2 equally likely outcomes.","Only 1 outcome is heads.","Probability = favourable outcomes ÷ total outcomes.","Answer: 1/2."],
+ practice:"A fair six-sided die is rolled. What is the probability of getting a 6?",
+ answer:"1/6",
+ solution:"There is one favourable outcome and six equally likely outcomes, so probability = 1/6."
+ }
+ };
+ return lessons[topic]||null;
+}
+
+function openLesson(encoded){
+ currentTopic=decodeURIComponent(encoded);quizPassed=false;
+ let subject=currentSubject.name;
+let lesson=window.createONEWORLDLesson(subject,currentTopic);
+ document.getElementById("lessonSubject").textContent=currentSubject.icon+" "+subject.toUpperCase();
+ document.getElementById("lessonTitle").textContent=currentTopic;
+ document.getElementById("lessonIntro").textContent="Welcome to "+currentTopic+". Learn the concept, follow the example and practise what you learn.";
+ document.getElementById("lessonExplain").textContent=lesson.explanation;
+ document.getElementById("lessonExample").textContent=lesson.example;
+ document.getElementById("lessonSteps").innerHTML=lesson.steps.map((s,i)=>`<p><b>Step ${i+1}:</b> ${escapeHTML(s)}</p>`).join("");
+ document.getElementById("lessonPractice").innerHTML=`<b>${escapeHTML(lesson.practice)}</b><p class="small">Answer: ${escapeHTML(lesson.answer)}</p><p>${escapeHTML(lesson.solution)}</p>`;
+ document.getElementById("quizQuestion").textContent="Which topic are you learning in this lesson?";
+ let options=[currentTopic,...currentSubject.topics.filter(x=>x!==currentTopic).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ let correct=options.indexOf(currentTopic);
+ document.getElementById("quizOptions").innerHTML=options.map((o,i)=>`<button class="quizopt" onclick="answerQuiz(${i},${correct})">${escapeHTML(o)}</button>`).join("");
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("completeBtn").disabled=state.done.includes(subject+"|"+currentTopic);
+ showPage("lesson");
+}
+function answerQuiz(i,correct){
+ let buttons=[...document.querySelectorAll(".quizopt")];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(i===correct){quizPassed=true;document.getElementById("quizFeedback").textContent="Correct! You can now complete this lesson."}
+ else document.getElementById("quizFeedback").textContent="Not quite. Review the lesson title and try again by reopening the lesson.";
+ document.getElementById("completeBtn").disabled=!quizPassed||state.done.includes(currentSubject.name+"|"+currentTopic);
+}
+function completeLesson(){
+ if(!quizPassed)return;
+ let key=currentSubject.name+"|"+currentTopic;
+ if(state.done.includes(key))return;
+ state.done.push(key);state.xp+=20;
+ if(!state.days.includes(today()))state.days.push(today());
+ save();document.getElementById("completeBtn").disabled=true;
+ document.getElementById("quizFeedback").textContent="Lesson completed! +20 XP. Great work!";
+ renderTopics();
+}
+function renderCalendar(){
+ const month=calDate.getMonth(),year=calDate.getFullYear(),first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();
+ let days=["S","M","T","W","T","F","S"].map(x=>`<span>${x}</span>`).join("");
+ let cells="";
+ for(let i=0;i<first;i++)cells+="<span></span>";
+ for(let d=1;d<=total;d++){
+  let key=new Date(year,month,d).toLocaleDateString("en-CA"),cls="calday";
+  if(key===today())cls+=" today";
+  if(state.days.includes(key))cls+=" done";
+  cells+=`<span class="${cls}">${d}</span>`;
+ }
+ let html=days+cells,label=calDate.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ document.getElementById("calmonth").textContent=label;
+ document.getElementById("calgrid").innerHTML=html;
+ document.getElementById("bigMonth").textContent=label;
+ document.getElementById("bigCal").innerHTML=html;
+ document.getElementById("monthDays").textContent=state.days.filter(s=>{let d=dateObj(s);return d.getMonth()===month&&d.getFullYear()===year}).length;
+ document.getElementById("calStreak").textContent=streak();
+}
+function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function renderProgress(){
+ updateStats();
+ let names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],now=new Date(),html="";
+ for(let i=6;i>=0;i--){
+  let d=new Date(now);d.setDate(now.getDate()-i);
+  let key=d.toLocaleDateString("en-CA"),done=state.days.includes(key);
+  html+=`<div style="flex:1;text-align:center;padding:12px 3px"><div style="height:65px;display:flex;align-items:end;justify-content:center"><div style="height:${done?55:10}px;width:22px;background:${done?'var(--lime)':'#344256'};border-radius:6px"></div></div><small class="muted">${names[d.getDay()]}</small></div>`;
+ }
+ document.getElementById("weekBars").innerHTML=html;
+ document.getElementById("subjectProgress").innerHTML=subjects.map(s=>{
+  let n=state.done.filter(x=>x.startsWith(s.name+"|")).length,p=Math.round(n/s.topics.length*100);
+  return `<div class="card" style="margin:9px 0"><div class="row" style="justify-content:space-between"><b>${s.icon} ${s.name}</b><small>${n}/${s.topics.length} topics</small></div><div class="progress"><div style="width:${p}%"></div></div></div>`;
+ }).join("");
+}
+function saveNickname(){
+ let n=document.getElementById("nickname").value.trim();
+ if(!n){alert("Please choose a nickname.");return}
+ state.nickname=n;save();
+ document.getElementById("leaderStatus").textContent="Nickname saved on this device.";
+}
+function loadLeaderboard(){
+ document.getElementById("nickname").value=state.nickname||"";
+ document.getElementById("leaderRows").innerHTML=`<tr><td>${escapeHTML(state.nickname||"Learner")}</td><td>${state.xp}</td><td>${state.done.length}</td></tr>`;
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+renderSubjects();updateStats();renderCalendar();
 </script>
+<script src="lessons.js"></script>
 </body>
 </html>
