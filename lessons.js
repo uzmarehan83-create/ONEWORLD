@@ -6629,3 +6629,888 @@ solution: "Trees provide food and shelter for many species. When forests are rem
 
 console.log("ONEWORLD Geography: Part 4 of 4 loaded.");
 console.log("ONEWORLD Geography: all 25 topic lessons are now available.");
+
+Object.assign(window.ONEWORLD_LESSONS, {
+  "Art & Design": {
+    "1. Introduction to Art and Design": {
+      explanation: "Art is a way of expressing ideas, feelings and observations through creative work. Design is the process of planning and creating something for a purpose, such as a poster, building, product or website. Art and design can be both creative and practical. Artists communicate through visual choices, while designers often solve problems for a particular audience.",
+      example: "A painting may express an artist's feelings about nature, while a wildlife awareness poster uses images and text to encourage people to protect animals.",
+      steps: [
+        "Choose an idea or problem to explore.",
+        "Think about the message and audience.",
+        "Select suitable materials and techniques.",
+        "Create an initial design or artwork.",
+        "Review the result and make improvements."
+      ],
+      practice: "What is one difference between art and design?",
+      answer: "Art often focuses on creative expression, while design usually combines creativity with a particular purpose.",
+      solution: "Both involve creativity, but design normally has a specific function or audience. For example, a painting may express an idea, while a designed poster communicates information."
+    },
+
+    "2. The Elements of Art": {
+      explanation: "The elements of art are the basic visual components artists use to create artwork. The main elements are line, shape, form, colour, value, texture and space. Artists combine these elements to communicate ideas, create mood and organise compositions. Understanding them helps us describe and analyse artwork more accurately.",
+      example: "A landscape painting may use curved lines, natural colours, different shapes and changes in value to create a sense of distance.",
+      steps: [
+        "Identify the lines used in the artwork.",
+        "Look for shapes and three-dimensional forms.",
+        "Observe the colours and light-dark values.",
+        "Notice actual or suggested textures.",
+        "Study how positive and negative spaces are arranged."
+      ],
+      practice: "Name four elements of art.",
+      answer: "Line, shape, colour and texture.",
+      solution: "These are four of the seven main elements. The others are form, value and space."
+    },
+
+    "3. Lines in Art": {
+      explanation: "A line is a mark that connects points or shows direction and movement. Lines can be straight, curved, horizontal, vertical, diagonal, thick, thin, broken or wavy. Different lines create different effects. Horizontal lines can suggest calmness, vertical lines can suggest height or strength, and diagonal lines can create energy and movement.",
+      example: "An artist might use long horizontal lines to create a peaceful seascape and diagonal lines to show a fast-moving object.",
+      steps: [
+        "Choose the subject you want to draw.",
+        "Identify the main directions and edges.",
+        "Use light lines to plan the composition.",
+        "Vary line thickness to create emphasis.",
+        "Add details using suitable line styles."
+      ],
+      practice: "Which type of line can create a strong sense of movement?",
+      answer: "Diagonal lines.",
+      solution: "Diagonal lines suggest direction and motion because they are not parallel to the horizontal or vertical edges of the page."
+    },
+
+    "4. Shapes and Forms": {
+      explanation: "A shape is a flat, two-dimensional area with a boundary. Shapes have height and width but no physical depth. A form is three-dimensional and has height, width and depth. Geometric shapes include circles, squares and triangles. Organic shapes are irregular and often resemble forms found in nature. Artists use shapes and forms to construct objects and organise compositions.",
+      example: "A drawing of a ball may begin with a circle, while a three-dimensional sculpture of a ball has a spherical form.",
+      steps: [
+        "Observe the object or subject.",
+        "Break it into simple geometric or organic shapes.",
+        "Use these shapes to plan its outline.",
+        "Add depth and shading to suggest form.",
+        "Refine the details and proportions."
+      ],
+      practice: "What is the main difference between a shape and a form?",
+      answer: "A shape is two-dimensional, while a form is three-dimensional.",
+      solution: "A shape has height and width. A form also has depth, which makes it appear or exist as a three-dimensional object."
+    },
+
+    "5. Colour Theory": {
+      explanation: "Colour theory explains how colours relate to one another and how they can be combined effectively. The traditional colour wheel organises colours into relationships such as primary, secondary and tertiary colours. Artists use colour theory to create harmony, contrast, emphasis and mood. Colour choices can also help guide the viewer's attention.",
+      example: "A poster using yellow and purple may create strong contrast because these colours are complementary on the traditional colour wheel.",
+      steps: [
+        "Identify the main colours in your artwork.",
+        "Use a colour wheel to explore relationships.",
+        "Choose a colour scheme that supports the idea.",
+        "Consider contrast and visual balance.",
+        "Adjust colours to improve clarity and mood."
+      ],
+      practice: "What is colour theory used for?",
+      answer: "To understand colour relationships and make effective colour choices.",
+      solution: "Colour theory helps artists combine colours in ways that create harmony, contrast, emphasis and particular visual effects."
+    },
+
+    "6. Primary, Secondary and Tertiary Colours": {
+      explanation: "In the traditional paint colour model, primary colours are red, yellow and blue. They are used as the basic colours for mixing many other colours. Secondary colours are made by mixing two primary colours: orange, green and purple. Tertiary colours are produced by mixing a primary colour with a neighbouring secondary colour. Different colour systems, such as digital light, use different primary colours.",
+      example: "Mixing yellow and blue paint produces green in the traditional paint colour model.",
+      steps: [
+        "Identify the three primary paint colours.",
+        "Mix two primary colours to create a secondary colour.",
+        "Combine a primary colour with a neighbouring secondary colour.",
+        "Observe how changing proportions affects the result.",
+        "Record the mixtures in a colour chart."
+      ],
+      practice: "What colour is produced by mixing red and yellow paint?",
+      answer: "Orange.",
+      solution: "Red and yellow are primary colours in the traditional paint model. Combining them produces the secondary colour orange."
+    },
+
+    "7. Warm and Cool Colours": {
+      explanation: "Warm colours include reds, oranges and yellows. They are often associated with warmth, energy and excitement. Cool colours include blues, greens and many purples. They are often associated with calmness, freshness and distance. These associations are not universal, but artists use warm and cool colour relationships to create mood and visual depth.",
+      example: "A sunset painting may use warm oranges and reds, while a peaceful ocean scene may use cool blues and greens.",
+      steps: [
+        "Identify the mood you want to create.",
+        "Choose warm or cool colours to support it.",
+        "Use different shades to add variety.",
+        "Combine warm and cool colours when contrast is needed.",
+        "Review whether the colour scheme supports the subject."
+      ],
+      practice: "Name two warm colours and two cool colours.",
+      answer: "Warm: red and orange. Cool: blue and green.",
+      solution: "Red and orange are commonly classified as warm colours, while blue and green are commonly classified as cool colours."
+    },
+
+    "8. Complementary Colours": {
+      explanation: "Complementary colours are pairs positioned opposite one another on a traditional colour wheel. Examples include red and green, blue and orange, and yellow and purple. When placed next to each other, they create strong visual contrast. When mixed as pigments, they can reduce each other's intensity and create more neutral colours.",
+      example: "A designer may use blue text on an orange background to make an important message stand out.",
+      steps: [
+        "Find the first colour on the colour wheel.",
+        "Look directly opposite it.",
+        "Identify its complementary colour.",
+        "Use the pair to create contrast or emphasis.",
+        "Balance their amounts so the design remains readable."
+      ],
+      practice: "What is the complementary colour of blue on a traditional colour wheel?",
+      answer: "Orange.",
+      solution: "Blue and orange are opposite each other on the traditional colour wheel, making them complementary colours."
+    },
+
+    "9. Colour Value and Intensity": {
+      explanation: "Colour value describes how light or dark a colour appears. A tint is created by adding white, while a shade is created by adding black. Intensity describes how bright or dull a colour appears. A highly intense colour looks vivid, while a less intense colour looks more muted. Artists control value and intensity to create contrast, depth and atmosphere.",
+      example: "Adding white to red creates a pink tint, while adding black creates a darker red shade.",
+      steps: [
+        "Choose a starting colour.",
+        "Add white gradually to create tints.",
+        "Add black gradually to create shades.",
+        "Experiment with mixing complementary colours to reduce intensity.",
+        "Arrange the results from light to dark or vivid to muted."
+      ],
+      practice: "What is a tint?",
+      answer: "A colour made lighter by adding white.",
+      solution: "White increases the lightness of a colour, creating a tint. Adding black instead creates a shade."
+    },
+
+    "10. Texture in Art": {
+      explanation: "Texture describes how a surface feels or appears to feel. Actual texture can be physically touched, such as rough stone or smooth glass. Visual texture is created through marks, patterns, shading and other techniques that make a flat image appear to have a particular surface. Texture adds interest and helps viewers understand the materials shown in artwork.",
+      example: "An artist may use short rough strokes to make a painted tree trunk appear textured.",
+      steps: [
+        "Observe the surface you want to represent.",
+        "Identify whether it is rough, smooth, soft or hard.",
+        "Choose marks or materials that suggest the surface.",
+        "Vary patterns and pressure to create detail.",
+        "Check whether the texture looks convincing."
+      ],
+      practice: "What is the difference between actual and visual texture?",
+      answer: "Actual texture can be physically felt, while visual texture only appears to have a surface quality.",
+      solution: "A rough sculpture has actual texture. A flat drawing of rough stone creates visual texture because its surface remains flat."
+    },
+
+    "11. Light, Shadow and Value": {
+      explanation: "Light and shadow help artists show how objects are shaped and positioned in space. The light source determines where highlights and shadows appear. Value describes the lightness or darkness of an area. Artists use gradual changes in value to create smooth shading and stronger contrasts to make forms appear more three-dimensional.",
+      example: "When drawing a sphere, the area facing a lamp may be light, while the opposite side becomes darker.",
+      steps: [
+        "Choose the direction of the light source.",
+        "Identify the brightest area.",
+        "Observe where shadows appear.",
+        "Apply light shading first.",
+        "Build darker values gradually while preserving highlights."
+      ],
+      practice: "Why should an artist identify the light source before shading?",
+      answer: "Because the light source determines where highlights and shadows should appear.",
+      solution: "Shading becomes more believable when all light and shadow areas follow the same direction of illumination."
+    },
+
+    "12. Perspective Drawing": {
+      explanation: "Perspective is a drawing technique used to create the appearance of depth on a flat surface. Objects that are farther away often appear smaller, while parallel lines may appear to meet at a vanishing point. One-point perspective uses one main vanishing point and is useful for scenes viewed directly from the front. Perspective helps artists represent buildings, roads and interiors more realistically.",
+      example: "A straight railway track may appear to become narrower as it moves towards the horizon.",
+      steps: [
+        "Draw a horizon line.",
+        "Choose a vanishing point on the horizon.",
+        "Draw light guidelines from important corners towards the vanishing point.",
+        "Place objects within the perspective structure.",
+        "Add details and erase unnecessary guidelines."
+      ],
+      practice: "What is a vanishing point?",
+      answer: "A point where parallel lines appear to meet in a perspective drawing.",
+      solution: "Perspective makes distant objects appear smaller and causes certain parallel lines to converge towards a vanishing point."
+    },
+
+    "13. Composition": {
+      explanation: "Composition is the arrangement of visual elements within an artwork or design. A good composition guides the viewer's attention and creates a clear visual structure. Artists consider the position, size, direction and relationship of objects. Techniques such as balance, contrast, repetition and the rule of thirds can help create effective compositions.",
+      example: "A poster may place its main image in the centre, with a large heading above it and supporting information below.",
+      steps: [
+        "Decide the main subject or message.",
+        "Arrange the largest elements first.",
+        "Consider balance and visual movement.",
+        "Use contrast to emphasise important areas.",
+        "Review the layout from a distance."
+      ],
+      practice: "What is composition?",
+      answer: "The arrangement of elements within an artwork or design.",
+      solution: "Composition determines how visual elements are positioned and how the viewer's eye moves through the work."
+    },
+
+    "14. Balance and Symmetry": {
+      explanation: "Balance describes how visual weight is distributed in an artwork. Symmetrical balance occurs when both sides of a composition are similar or mirror each other. Asymmetrical balance uses different elements that still create a sense of stability. Radial balance arranges elements around a central point. Artists use balance to make designs feel organised or intentionally dynamic.",
+      example: "A butterfly drawing often has symmetrical balance because its left and right wings are similar.",
+      steps: [
+        "Identify the main visual elements.",
+        "Compare their size, colour and position.",
+        "Check whether one side feels heavier than the other.",
+        "Adjust the arrangement or use contrast to create balance.",
+        "Decide whether symmetry or asymmetry suits the design."
+      ],
+      practice: "What type of balance is created when both sides of an image mirror each other?",
+      answer: "Symmetrical balance.",
+      solution: "Symmetrical balance places similar visual elements on opposite sides of a central line or point."
+    },
+
+    "15. Contrast and Emphasis": {
+      explanation: "Contrast is the difference between visual elements, such as light and dark, large and small, or smooth and rough. Emphasis is the technique of making one part of an artwork stand out as the main point of interest. Artists can create emphasis through colour, size, placement, detail or contrast. These techniques help viewers understand what is most important.",
+      example: "A bright yellow title on a dark background creates contrast and draws attention to the heading.",
+      steps: [
+        "Decide which element should attract attention.",
+        "Choose a contrasting colour, size or shape.",
+        "Place the important element where it is easy to notice.",
+        "Keep supporting elements less dominant.",
+        "Check that the main focus is clear."
+      ],
+      practice: "How can an artist make one object stand out from the rest?",
+      answer: "By using contrast, colour, size or placement.",
+      solution: "These techniques make an element visually different from its surroundings, helping it become the focal point."
+    },
+
+    "16. Pattern and Repetition": {
+      explanation: "A pattern is a repeated arrangement of shapes, lines, colours or symbols. Repetition occurs when an element is used more than once. Patterns can be regular, irregular, geometric or inspired by nature. They create rhythm, unity and visual interest. Designers use patterns in fabrics, wallpaper, packaging, buildings and digital graphics.",
+      example: "A fabric design may repeat the same leaf shape in different colours across the surface.",
+      steps: [
+        "Choose a simple shape or motif.",
+        "Decide how it will repeat.",
+        "Plan the spacing and direction.",
+        "Use colour or size variations if needed.",
+        "Check that the pattern is consistent and visually appealing."
+      ],
+      practice: "Name one everyday object that uses repeating patterns.",
+      answer: "Wallpaper, fabric, tiles or wrapping paper.",
+      solution: "These objects often repeat shapes, colours or symbols to create an organised decorative surface."
+    },
+
+    "17. Rhythm and Movement": {
+      explanation: "Rhythm in art is created by repeating or varying visual elements in a way that guides the viewer's eye. Movement refers to the sense of action or direction within an artwork. Artists can create movement through curved lines, repeated shapes, diagonal arrangements and flowing patterns. Rhythm and movement make compositions feel more active and connected.",
+      example: "Repeated curved lines in a drawing of ocean waves can guide the viewer's eye across the page.",
+      steps: [
+        "Choose an element to repeat.",
+        "Arrange it in a sequence or flowing direction.",
+        "Vary size, spacing or colour when useful.",
+        "Use lines or shapes to guide the eye.",
+        "Check whether the composition has a clear visual flow."
+      ],
+      practice: "How can repetition create rhythm in artwork?",
+      answer: "By arranging repeated elements in a visual sequence.",
+      solution: "Repeated shapes, lines or colours create a pattern that guides the viewer's eye and gives the artwork a sense of rhythm."
+    },
+
+    "18. Drawing Techniques": {
+      explanation: "Drawing is the creation of images using marks on a surface. Common techniques include contour drawing, gesture drawing, hatching, cross-hatching, stippling and blending. Contour drawing focuses on outlines, while gesture drawing captures the general movement and shape of a subject. Shading techniques create changes in value and help represent light, shadow and form.",
+      example: "An artist may use cross-hatching, where lines overlap in different directions, to create darker areas in a pencil drawing.",
+      steps: [
+        "Observe the subject carefully.",
+        "Begin with simple shapes and light outlines.",
+        "Choose a drawing technique suitable for the subject.",
+        "Add shading and texture gradually.",
+        "Refine important details."
+      ],
+      practice: "Which drawing technique uses many small dots to create tone?",
+      answer: "Stippling.",
+      solution: "Stippling creates different tones by changing the number and spacing of dots. More closely placed dots usually create darker areas."
+    },
+
+    "19. Sketching and Observation": {
+      explanation: "Sketching is the process of making quick drawings to explore ideas, shapes and compositions. Observational drawing means studying a real subject and drawing what is actually visible rather than relying only on memory. Artists often begin with light construction lines and simple shapes before adding details. Regular observation improves accuracy and visual understanding.",
+      example: "Before drawing a bicycle, an artist may sketch its main circles, frame and proportions.",
+      steps: [
+        "Choose a subject and observe it from a suitable position.",
+        "Identify its largest shapes.",
+        "Draw a light outline or construction sketch.",
+        "Compare proportions and angles with the real subject.",
+        "Add details and shading after the structure is correct."
+      ],
+      practice: "Why should artists begin with simple shapes when sketching complex objects?",
+      answer: "Because simple shapes help establish proportions and structure before details are added.",
+      solution: "Breaking an object into basic forms makes it easier to position parts correctly and avoid mistakes in the overall drawing."
+    },
+
+    "20. Still Life Drawing": {
+      explanation: "Still life drawing represents non-moving objects arranged together, such as fruit, books, bottles and flowers. It helps artists practise proportion, shape, composition, perspective, light and shadow. The artist observes how objects overlap, how their surfaces differ and how light affects each object. Still life can be realistic or imaginative.",
+      example: "A still life may show an apple, a glass bottle and a folded cloth arranged on a table.",
+      steps: [
+        "Arrange a small group of objects.",
+        "Observe their sizes and positions.",
+        "Sketch the main shapes lightly.",
+        "Check overlaps and proportions.",
+        "Add texture, highlights and shadows."
+      ],
+      practice: "What is a still life?",
+      answer: "An artwork showing arranged non-moving objects.",
+      solution: "Still life subjects include everyday objects such as fruit, containers, flowers and books. They are arranged so the artist can study their forms and relationships."
+    },
+
+    "21. Portrait Drawing": {
+      explanation: "A portrait is an artwork that represents a person, usually focusing on the face and expression. Portrait artists observe facial proportions, features, lighting and the position of the head. Portraits may be realistic, stylised or abstract. A successful portrait communicates something about the person through expression, pose, colour or setting.",
+      example: "A portrait may show a person looking towards the viewer, with careful attention to facial expression and lighting.",
+      steps: [
+        "Observe the head's overall shape.",
+        "Plan the position of the facial features.",
+        "Check the spacing and proportions.",
+        "Add light and shadow to show form.",
+        "Develop details while preserving the overall structure."
+      ],
+      practice: "Name two things an artist should observe when drawing a portrait.",
+      answer: "Facial proportions and expression.",
+      solution: "Correct proportions help the portrait look organised, while expression helps communicate the subject's mood or personality."
+    },
+
+    "22. Landscape Art": {
+      explanation: "Landscape art represents outdoor scenery such as mountains, rivers, forests, fields and coastlines. Artists use composition, perspective, colour and atmospheric effects to create a sense of space. Distant objects often appear lighter and less detailed than nearby objects. Landscape artwork can be realistic, imaginative or abstract.",
+      example: "A landscape painting may show mountains in the distance, a river in the middle ground and trees in the foreground.",
+      steps: [
+        "Choose the scenery or location.",
+        "Divide the composition into foreground, middle ground and background.",
+        "Sketch the main shapes.",
+        "Use colour and value to suggest distance.",
+        "Add details that support the overall scene."
+      ],
+      practice: "What are the three common depth areas in a landscape composition?",
+      answer: "Foreground, middle ground and background.",
+      solution: "These areas help organise objects according to their apparent distance from the viewer."
+    },
+
+    "23. Printmaking": {
+      explanation: "Printmaking is an art process in which an image is transferred from a prepared surface onto another material, usually paper or fabric. Techniques include relief printing, screen printing, etching and lithography. Some methods allow the same design to be printed many times. Printmaking is used in fine art, textiles, posters and commercial design.",
+      example: "In a simple relief print, raised parts of a carved surface receive ink and transfer the image onto paper.",
+      steps: [
+        "Create a design suitable for the chosen technique.",
+        "Prepare the printing surface.",
+        "Apply ink or another printing medium.",
+        "Transfer the design to paper or fabric.",
+        "Inspect the print and make adjustments if necessary."
+      ],
+      practice: "What is printmaking?",
+      answer: "The process of transferring an image from a prepared surface onto another material.",
+      solution: "Printmaking creates images by using a prepared surface, screen or other method to transfer ink or pigment."
+    },
+
+    "24. Painting Techniques": {
+      explanation: "Painting involves applying pigment to a surface using brushes, tools or other methods. Common techniques include layering, blending, glazing, dry brushing and stippling. Different paints behave differently: watercolours are often transparent, while acrylics and oils can create more opaque layers. Artists select techniques based on the desired texture, colour and effect.",
+      example: "A watercolour artist may use a wet-on-wet technique to allow colours to spread and blend softly.",
+      steps: [
+        "Choose a suitable painting surface and medium.",
+        "Plan the composition and colour scheme.",
+        "Apply the first layers carefully.",
+        "Build texture and detail using suitable techniques.",
+        "Allow the work to dry as required and review the result."
+      ],
+      practice: "Which painting medium is commonly known for transparent washes?",
+      answer: "Watercolour.",
+      solution: "Watercolour paint is commonly diluted with water to produce transparent layers through which the paper can remain visible."
+    },
+
+    "25. Sculpture and Three-Dimensional Art": {
+      explanation: "Sculpture is three-dimensional artwork that has height, width and depth. It can be created by carving, modelling, casting, assembling or constructing materials. Sculptures may be made from clay, stone, wood, metal, paper or recycled materials. Artists consider shape, form, balance, texture and how the work looks from different viewpoints.",
+      example: "A clay model of an animal is a sculpture because it has a physical three-dimensional form.",
+      steps: [
+        "Choose a subject and material.",
+        "Plan the size and overall form.",
+        "Build, model, carve or assemble the structure.",
+        "Check its balance and stability.",
+        "Add surface details and finish the work safely."
+      ],
+      practice: "What makes sculpture different from a flat drawing?",
+      answer: "Sculpture has three-dimensional form and physical depth.",
+      solution: "A drawing is generally two-dimensional, while a sculpture occupies space and can be viewed from different directions."
+    },
+
+    "26. Collage and Mixed Media": {
+      explanation: "Collage is an artwork made by arranging and attaching materials such as paper, photographs, fabric and printed images onto a surface. Mixed media combines two or more artistic materials or techniques in one artwork. These methods allow artists to experiment with texture, layering, contrast and unexpected combinations. The materials should support the overall idea rather than being added randomly.",
+      example: "A collage about a city might combine magazine images, newspaper text, coloured paper and hand-drawn buildings.",
+      steps: [
+        "Choose a theme or message.",
+        "Collect suitable materials.",
+        "Arrange the pieces before attaching them.",
+        "Experiment with layering and overlapping.",
+        "Add drawing or painting if using mixed media."
+      ],
+      practice: "What is mixed media?",
+      answer: "Artwork that combines two or more materials or techniques.",
+      solution: "For example, an artwork combining watercolour, pencil and collage paper uses mixed media."
+    },
+
+    "27. Graphic Design": {
+      explanation: "Graphic design is the use of visual elements to communicate information or ideas. It includes typography, colour, images, shapes and layout. Graphic designers create posters, logos, advertisements, packaging, book covers and digital graphics. Effective graphic design should be visually clear and suitable for its intended audience and purpose.",
+      example: "A school event poster uses a clear heading, relevant images, readable text and contrasting colours to communicate the event details.",
+      steps: [
+        "Identify the purpose of the design.",
+        "Understand the intended audience.",
+        "Choose suitable colours and typography.",
+        "Arrange images and text in a clear layout.",
+        "Check readability and correct any errors."
+      ],
+      practice: "What is the main purpose of graphic design?",
+      answer: "To communicate information or ideas visually.",
+      solution: "Graphic design combines text and visual elements so that a message can be understood clearly and attractively."
+    },
+
+    "28. Typography and Lettering": {
+      explanation: "Typography is the art and technique of arranging written text so it is readable and visually effective. It involves choosing typefaces, sizes, spacing, alignment and hierarchy. Lettering is the process of drawing or creating individual letterforms. Designers use typography to establish mood, improve readability and show which information is most important.",
+      example: "A poster may use a large bold heading, medium-sized subheadings and smaller body text to create a clear information hierarchy.",
+      steps: [
+        "Identify the purpose and audience.",
+        "Choose a readable typeface.",
+        "Set suitable font sizes.",
+        "Use spacing and alignment consistently.",
+        "Make important headings stand out without overcrowding the page."
+      ],
+      practice: "Why should a poster use different text sizes for its heading and body?",
+      answer: "To create a clear visual hierarchy and make information easier to understand.",
+      solution: "A larger heading attracts attention first, while smaller supporting text provides details in a logical order."
+    },
+
+    "29. Logo Design and Branding": {
+      explanation: "A logo is a visual symbol or design used to identify an organisation, product or service. Branding is broader: it includes the identity, personality and visual style associated with an organisation. Effective logos are recognisable, suitable for their purpose and easy to use at different sizes. Designers consider simplicity, colour, typography and originality.",
+      example: "A school may use a simple symbol and consistent colours across its website, uniform, stationery and event posters.",
+      steps: [
+        "Understand the organisation and its audience.",
+        "Identify the values or ideas the logo should communicate.",
+        "Sketch several original concepts.",
+        "Choose suitable shapes, colours and lettering.",
+        "Test the design at small and large sizes."
+      ],
+      practice: "What is one quality of an effective logo?",
+      answer: "It should be recognisable and suitable for the organisation.",
+      solution: "A clear, simple logo is easier to recognise and can be used consistently across different materials."
+    },
+
+    "30. Art Criticism and Evaluation": {
+      explanation: "Art criticism is the process of carefully describing, analysing and interpreting artwork. Evaluation involves judging how successfully an artwork achieves its purpose. A useful evaluation does not simply say that something is good or bad. It explains what works, identifies areas for improvement and supports opinions with evidence from the artwork. Artists use evaluation to develop their skills and make better creative decisions.",
+      example: "A student reviewing a poster might explain that its strong colour contrast makes the heading easy to notice, but the small body text is difficult to read.",
+      steps: [
+        "Describe what is visible without immediately judging it.",
+        "Analyse the use of line, colour, shape, texture and composition.",
+        "Interpret the possible message or meaning.",
+        "Evaluate what works well and what could improve.",
+        "Suggest specific changes supported by reasons."
+      ],
+      practice: "Why should an art evaluation include reasons rather than only saying 'I like it'?",
+      answer: "Because reasons explain how and why the artwork is successful or could be improved.",
+      solution: "An evaluation supported by evidence shows an understanding of artistic choices. It gives useful feedback that the artist can use to improve future work."
+    }
+  }
+});
+
+console.log("ONEWORLD: 30 Art & Design chapters loaded.");
+
+Object.assign(window.ONEWORLD_LESSONS, {
+  "Life Skills": {
+
+    "1. Introduction to Life Skills": {
+      explanation: "Life skills are practical abilities that help people deal with everyday situations successfully. They include communication, decision-making, problem-solving, teamwork, managing emotions and taking responsibility. These skills are useful at school, at home, in friendships and in future careers. Unlike some academic subjects, life skills are practised through real experiences and improve over time.",
+      example: "A student who plans homework, communicates respectfully with classmates and asks for help when confused is using several life skills.",
+      steps: [
+        "Recognise a situation that requires a life skill.",
+        "Think about the choices available.",
+        "Choose a responsible action.",
+        "Consider the result and learn from the experience."
+      ],
+      practice: "Name four life skills and explain where each one could be useful.",
+      answer: "Communication, decision-making, time management and problem-solving.",
+      solution: "Communication helps people share ideas, decision-making helps them choose wisely, time management helps them organise tasks, and problem-solving helps them handle challenges."
+    },
+
+    "2. Self-Awareness": {
+      explanation: "Self-awareness means understanding your own thoughts, feelings, interests, values and behaviour. It helps you recognise what motivates you and how your actions affect other people. Self-aware people can identify situations in which they feel confident and situations where they may need support. It is an ongoing process because people continue learning about themselves as they grow.",
+      example: "A student realises that they understand science better when they draw diagrams. They use this knowledge to improve their revision.",
+      steps: [
+        "Think about activities you enjoy and subjects that interest you.",
+        "Notice which situations make you feel confident or uncertain.",
+        "Ask trusted people for constructive feedback.",
+        "Reflect on your experiences and what they teach you."
+      ],
+      practice: "How can self-awareness help a student improve at school?",
+      answer: "It helps the student understand their strengths, interests and areas that need improvement.",
+      solution: "When students understand how they learn and behave, they can choose useful study methods, recognise when they need help and make more thoughtful decisions."
+    },
+
+    "3. Personal Strengths and Areas for Growth": {
+      explanation: "Personal strengths are abilities, qualities or habits that help someone perform tasks successfully. Examples include patience, creativity, organisation and determination. Areas for growth are skills or habits that someone wants to improve. Recognising both is important because strengths can be developed further while areas for growth can become opportunities to learn. Having an area to improve does not mean a person has failed.",
+      example: "A student may be good at explaining ideas but want to improve their organisation. They can use their communication strength while developing a homework schedule.",
+      steps: [
+        "Identify activities you perform confidently.",
+        "Think about positive feedback you have received.",
+        "Choose one skill you would like to improve.",
+        "Practise regularly and review your progress."
+      ],
+      practice: "Explain the difference between a personal strength and an area for growth.",
+      answer: "A strength is something you do well, while an area for growth is something you want to improve.",
+      solution: "For example, being a good listener can be a strength. Organising schoolwork more effectively can be an area for growth. Both help a person understand their development."
+    },
+
+    "4. Self-Esteem and Confidence": {
+      explanation: "Self-esteem refers to how a person values and respects themselves. Confidence is the belief that they can attempt a task or handle a situation. Healthy self-esteem does not mean believing you are perfect. It means recognising that everyone has value and that mistakes are part of learning. Confidence grows through preparation, practice, encouragement and experience.",
+      example: "A student feels nervous about a presentation but prepares carefully and practises speaking before presenting to the class.",
+      steps: [
+        "Recognise your achievements, including small improvements.",
+        "Prepare before attempting an unfamiliar task.",
+        "Treat mistakes as opportunities to learn.",
+        "Use realistic and encouraging self-talk."
+      ],
+      practice: "Give two ways a student can build confidence before a presentation.",
+      answer: "Prepare the presentation and practise speaking aloud.",
+      solution: "Preparation helps the student understand the topic. Practising aloud makes the words more familiar and helps identify parts that need improvement."
+    },
+
+    "5. Growth Mindset": {
+      explanation: "A growth mindset is the belief that abilities and understanding can improve through effort, effective strategies, feedback and practice. It does not mean that everyone learns at the same speed or that effort alone guarantees success. It means challenges can provide opportunities to develop. A fixed mindset assumes that abilities cannot change much, while a growth mindset focuses on learning and improvement.",
+      example: "After receiving a low mathematics mark, a student studies the mistakes, asks questions and practises similar problems.",
+      steps: [
+        "Recognise a skill or topic that is challenging.",
+        "Identify what you do not understand yet.",
+        "Try a different learning strategy.",
+        "Use feedback and practise again."
+      ],
+      practice: "Rewrite this fixed-mindset statement using a growth mindset: 'I cannot understand fractions.'",
+      answer: "'I do not understand fractions yet, but I can improve with practice.'",
+      solution: "The word 'yet' shows that understanding can develop. The improved statement also focuses on taking action instead of treating difficulty as permanent."
+    },
+
+    "6. Goal Setting": {
+      explanation: "Goal setting means deciding what you want to achieve and creating a plan to reach it. A useful method is SMART goals: Specific, Measurable, Achievable, Relevant and Time-bound. A specific goal clearly explains what you want to do. A measurable goal allows you to check progress. Goals should be realistic and connected to something important to you, with a clear deadline.",
+      example: "Instead of saying 'I want better grades', a student sets a goal to complete three mathematics practice exercises each week for the next month.",
+      steps: [
+        "Choose something meaningful that you want to achieve.",
+        "Write a specific goal.",
+        "Decide how you will measure progress.",
+        "Set a realistic deadline and review your results."
+      ],
+      practice: "Create one SMART goal for improving your schoolwork.",
+      answer: "Example: I will revise science for 20 minutes on four days each week for the next month.",
+      solution: "The goal identifies the subject, the activity, the amount of time, the frequency and the deadline. This makes progress easier to measure."
+    },
+
+    "7. Time Management": {
+      explanation: "Time management is the process of planning and organising how time is used. It helps people balance schoolwork, rest, hobbies and responsibilities. Prioritising means deciding which tasks are most important or urgent. A timetable can make work manageable, while breaks can help maintain concentration. Good time management does not mean staying busy every minute; rest is also important.",
+      example: "A student completes an assignment due tomorrow before spending time on a hobby planned for the weekend.",
+      steps: [
+        "List the tasks that need to be completed.",
+        "Identify deadlines and important tasks.",
+        "Divide large tasks into smaller sections.",
+        "Schedule work, breaks and free time."
+      ],
+      practice: "Why is it useful to divide a large assignment into smaller tasks?",
+      answer: "It makes the assignment easier to manage and helps the student make steady progress.",
+      solution: "Smaller tasks feel less overwhelming, can be scheduled separately and make it easier to identify what has already been completed."
+    },
+
+    "8. Decision-Making": {
+      explanation: "Decision-making is the process of choosing between different options. Responsible decisions involve understanding the situation, considering possible consequences and thinking about values and responsibilities. Some decisions are simple, while others require more time or advice. Good decision-makers do not always know the perfect answer, but they try to use reliable information and consider how their choices affect others.",
+      example: "A student deciding whether to join an activity compares the schedule with homework commitments before choosing.",
+      steps: [
+        "Clearly identify the decision you need to make.",
+        "List the possible choices.",
+        "Consider the benefits and disadvantages of each choice.",
+        "Choose an option and review the result."
+      ],
+      practice: "Why should people consider consequences before making an important decision?",
+      answer: "Because their choices can affect themselves and other people.",
+      solution: "Considering consequences helps people identify possible benefits, problems and responsibilities before acting. It supports more thoughtful decisions."
+    },
+
+    "9. Problem-Solving": {
+      explanation: "Problem-solving is the ability to identify a difficulty and find a suitable way to address it. It involves understanding the problem rather than immediately guessing at an answer. People may need to collect information, consider several solutions and test the most suitable one. If the first solution does not work, they can review the situation and try another approach.",
+      example: "A group project is falling behind because responsibilities are unclear. The students discuss the problem and divide the work fairly.",
+      steps: [
+        "Describe the problem clearly.",
+        "Find the possible causes.",
+        "Think of more than one solution.",
+        "Choose a solution and check whether it works."
+      ],
+      practice: "A group cannot finish its project because nobody knows their responsibility. Suggest a solution.",
+      answer: "The group should discuss the tasks and assign each member a clear responsibility.",
+      solution: "Clear responsibilities reduce confusion. The group can also agree on deadlines and check progress together."
+    },
+
+    "10. Critical Thinking": {
+      explanation: "Critical thinking means examining information carefully before accepting it or making a judgement. It involves asking questions, checking evidence, recognising assumptions and comparing different explanations. Critical thinkers do not believe something simply because it is popular or confidently presented. They look for trustworthy information and are willing to change their opinion when stronger evidence appears.",
+      example: "A student sees a surprising claim online and checks whether reliable educational sources support it before sharing it.",
+      steps: [
+        "Identify the claim or question.",
+        "Ask what evidence supports it.",
+        "Compare information from reliable sources.",
+        "Make a conclusion based on the evidence."
+      ],
+      practice: "Why is it important to check evidence before accepting a claim?",
+      answer: "Evidence helps show whether a claim is accurate and trustworthy.",
+      solution: "Without checking evidence, people may accept incorrect information, misunderstand a situation or spread misleading claims."
+    },
+
+    "11. Creative Thinking": {
+      explanation: "Creative thinking is the ability to develop original ideas or find new ways to approach a task. Creativity is not limited to art. It can be used in science, technology, writing, business and everyday problem-solving. Creative thinkers explore different possibilities, combine ideas and learn from experiments. A useful creative process includes generating ideas before deciding which one is most practical.",
+      example: "A student uses recycled cardboard to create a model that explains how a simple bridge works.",
+      steps: [
+        "Understand the task or challenge.",
+        "Write down several possible ideas.",
+        "Combine or improve useful ideas.",
+        "Create a simple version and evaluate it."
+      ],
+      practice: "Give one example of creative thinking outside an art lesson.",
+      answer: "Designing a new way to organise a classroom or creating a model for a science project.",
+      solution: "Both examples involve using imagination to develop a useful solution. Creativity can help improve practical tasks in many subjects."
+    },
+
+    "12. Communication Skills": {
+      explanation: "Communication is the exchange of information, thoughts and feelings between people. Effective communication requires a clear message, suitable language and attention to the other person's response. Communication can be spoken, written or non-verbal. The way a message is delivered matters because unclear wording or an unsuitable tone can create misunderstandings.",
+      example: "A student politely explains to a teacher which part of a mathematics question they do not understand.",
+      steps: [
+        "Think about the main message you want to share.",
+        "Choose clear and respectful language.",
+        "Consider the audience and situation.",
+        "Listen to the response and clarify misunderstandings."
+      ],
+      practice: "Name three forms of communication.",
+      answer: "Spoken, written and non-verbal communication.",
+      solution: "Spoken communication uses speech, written communication uses text, and non-verbal communication includes facial expressions, gestures and posture."
+    },
+
+    "13. Active Listening": {
+      explanation: "Active listening means giving careful attention to a speaker so you can understand their message. It involves avoiding unnecessary interruptions, considering what is being said and asking relevant questions. Active listening is more than simply hearing sounds. It helps people understand instructions, show respect and reduce misunderstandings. Repeating the main idea in your own words can help confirm understanding.",
+      example: "During a group discussion, a student listens to a classmate's suggestion and repeats the main point before giving their own opinion.",
+      steps: [
+        "Give the speaker your attention.",
+        "Avoid interrupting unnecessarily.",
+        "Ask questions when something is unclear.",
+        "Summarise the main point to confirm understanding."
+      ],
+      practice: "What is the difference between hearing and active listening?",
+      answer: "Hearing is noticing sounds, while active listening involves paying attention and trying to understand the message.",
+      solution: "Active listening requires concentration and a thoughtful response. A person can hear words without fully understanding their meaning."
+    },
+
+    "14. Verbal and Non-Verbal Communication": {
+      explanation: "Verbal communication uses words to share information, either through speaking or writing. Non-verbal communication shares meaning without relying mainly on words. It includes facial expressions, gestures, posture and eye contact. Both forms can work together. However, non-verbal signals can be interpreted differently across cultures and situations, so people should avoid making quick assumptions.",
+      example: "A teacher explains instructions verbally while pointing to the correct section of a worksheet.",
+      steps: [
+        "Use words that clearly explain your message.",
+        "Speak at a suitable pace and volume.",
+        "Use appropriate gestures when helpful.",
+        "Pay attention to context rather than assuming what a gesture means."
+      ],
+      practice: "Give two examples of non-verbal communication.",
+      answer: "Facial expressions and gestures.",
+      solution: "Facial expressions can communicate emotions, while gestures can help explain directions or ideas without using words."
+    },
+
+    "15. Teamwork": {
+      explanation: "Teamwork is the ability of people to cooperate to achieve a shared goal. Successful teamwork involves communication, respect, responsibility and fair participation. Team members may have different strengths, experiences and opinions. These differences can improve the final result when everyone contributes constructively. A team should agree on responsibilities and resolve disagreements respectfully.",
+      example: "Four students complete a history presentation by dividing research, writing, slide design and speaking responsibilities.",
+      steps: [
+        "Understand the team's shared goal.",
+        "Agree on responsibilities and deadlines.",
+        "Listen to each member's ideas.",
+        "Combine contributions and review the final work."
+      ],
+      practice: "Why should responsibilities be shared fairly in a team?",
+      answer: "Fair responsibilities help everyone contribute and prevent too much work falling on one person.",
+      solution: "When tasks are distributed fairly, team members can use their strengths, develop new skills and feel responsible for the shared result."
+    },
+
+    "16. Leadership": {
+      explanation: "Leadership is the ability to guide, support and encourage people towards a common goal. A good leader communicates clearly, makes responsible decisions and listens to the team. Leadership does not mean controlling everyone or always being the loudest person. It also includes setting a positive example, accepting responsibility and giving others opportunities to contribute.",
+      example: "A group leader makes sure every student has a role and asks quieter members whether they would like to share an idea.",
+      steps: [
+        "Understand the goal of the group.",
+        "Listen to the needs and ideas of team members.",
+        "Organise tasks fairly.",
+        "Encourage cooperation and take responsibility."
+      ],
+      practice: "State two qualities of a responsible leader.",
+      answer: "Good communication and fairness.",
+      solution: "A leader who communicates clearly helps everyone understand the plan. A fair leader respects contributions and distributes responsibilities appropriately."
+    },
+
+    "17. Empathy": {
+      explanation: "Empathy is the ability to understand or consider another person's feelings and point of view. It does not require agreeing with everything someone says. Instead, it means trying to understand their experience without immediately judging them. Empathy supports kindness, cooperation and healthy relationships. It can be shown through listening, respectful questions and thoughtful actions.",
+      example: "A student notices that a new classmate is having difficulty joining a group and invites them to participate.",
+      steps: [
+        "Pay attention to what the other person says.",
+        "Consider how the situation might feel from their point of view.",
+        "Avoid making quick judgements.",
+        "Respond with kindness and respect."
+      ],
+      practice: "How can empathy improve relationships between classmates?",
+      answer: "It helps classmates understand each other and respond with kindness.",
+      solution: "When students consider one another's feelings and experiences, they are more likely to communicate respectfully, include others and solve disagreements peacefully."
+    },
+
+    "18. Respect and Tolerance": {
+      explanation: "Respect means treating people with consideration and recognising their dignity. Tolerance means accepting that people may have different opinions, traditions, backgrounds or interests. Respect does not mean agreeing with every idea. People can disagree while remaining polite and fair. These qualities help communities become more cooperative and reduce unnecessary conflict.",
+      example: "Two students have different opinions about a class topic but allow each other to explain their views without insults.",
+      steps: [
+        "Listen to opinions different from your own.",
+        "Use polite language even during disagreement.",
+        "Avoid unfair stereotypes and insults.",
+        "Treat people fairly and recognise their rights."
+      ],
+      practice: "Does respecting someone mean you must agree with their opinion? Explain.",
+      answer: "No. You can respect someone while disagreeing with their opinion.",
+      solution: "Respect is about how people are treated. A person can explain a different viewpoint politely while recognising another person's right to have an opinion."
+    },
+
+    "19. Managing Emotions": {
+      explanation: "Managing emotions means recognising feelings and choosing appropriate ways to respond to them. People experience many emotions, including happiness, disappointment, frustration and worry. Emotions provide information about experiences, but they do not have to control every decision. Understanding what caused a feeling can help someone respond thoughtfully rather than reacting immediately.",
+      example: "A student feels frustrated after making repeated mistakes in a question, takes a short break and then tries a different method.",
+      steps: [
+        "Recognise and name the emotion.",
+        "Think about what may have caused it.",
+        "Pause before responding.",
+        "Choose a calm and appropriate action."
+      ],
+      practice: "Why is it useful to pause before responding when you feel frustrated?",
+      answer: "It gives you time to think and choose a more appropriate response.",
+      solution: "A pause can prevent an immediate reaction from making a situation worse. It allows a person to understand the problem and decide what to do next."
+    },
+
+    "20. Stress Management": {
+      explanation: "Stress is a natural response to situations that feel demanding or challenging. A manageable amount of pressure can sometimes encourage preparation, but too much stress can make concentration and organisation more difficult. Stress management involves identifying sources of pressure and using healthy strategies such as planning, taking breaks, talking to a trusted person and maintaining a balanced routine. If stress becomes difficult to manage, seeking support is a sensible step.",
+      example: "Before examinations, a student creates a revision timetable, takes regular breaks and speaks to a teacher about a difficult topic.",
+      steps: [
+        "Identify the situation causing pressure.",
+        "Separate large tasks into smaller steps.",
+        "Make time for rest and healthy activities.",
+        "Ask a trusted person for support when needed."
+      ],
+      practice: "Name three healthy ways to manage school-related stress.",
+      answer: "Planning revision, taking breaks and asking for help.",
+      solution: "Planning makes tasks more organised, breaks provide time to rest, and asking for help can make difficult topics or responsibilities easier to handle."
+    },
+
+    "21. Conflict Resolution": {
+      explanation: "Conflict occurs when people have different needs, opinions or interests. Conflict resolution is the process of addressing disagreements in a fair and peaceful way. It involves listening to each side, identifying the main issue and finding a solution that respects everyone involved. Some disagreements require help from a teacher, parent or another trusted adult, especially when people cannot resolve the problem safely themselves.",
+      example: "Two classmates both want to use the same classroom equipment. They discuss the situation and agree to take turns.",
+      steps: [
+        "Allow each person to explain their view.",
+        "Identify the main point of disagreement.",
+        "Discuss possible fair solutions.",
+        "Agree on a solution and ask for help if needed."
+      ],
+      practice: "Why is listening important when resolving a disagreement?",
+      answer: "It helps people understand each other's views and identify the real problem.",
+      solution: "Without listening, people may misunderstand one another. Hearing each side makes it easier to find a solution that considers everyone's needs."
+    },
+
+    "22. Assertiveness and Saying No": {
+      explanation: "Assertiveness means expressing your thoughts, needs and boundaries clearly and respectfully. It is different from aggression, which attempts to control or hurt others, and passiveness, which may prevent someone from expressing important needs. Saying no is an important part of assertiveness when a request is uncomfortable, unfair or conflicts with responsibilities. A respectful refusal can be clear without being rude.",
+      example: "A student politely refuses to share a classmate's private information, explaining that it should remain private.",
+      steps: [
+        "Understand your own boundaries and responsibilities.",
+        "Use a clear and respectful statement.",
+        "Give a brief explanation if appropriate.",
+        "Seek help from a trusted adult if someone ignores your boundaries."
+      ],
+      practice: "Write an assertive response to someone asking you to share another person's private information.",
+      answer: "I cannot share that information because it is private.",
+      solution: "The response is clear and respectful. It communicates a boundary without insulting the other person."
+    },
+
+    "23. Digital Citizenship": {
+      explanation: "Digital citizenship means using technology and online platforms responsibly, safely and respectfully. Digital citizens communicate politely, respect other people's work, protect personal information and follow rules. Online actions can have real effects on other people. Before posting or commenting, users should consider whether the content is respectful, accurate and appropriate to share.",
+      example: "A student gives credit to the creator of an image used in a school presentation instead of pretending to have made it.",
+      steps: [
+        "Communicate respectfully online.",
+        "Respect copyright and other people's work.",
+        "Check information before sharing it.",
+        "Follow platform rules and protect personal information."
+      ],
+      practice: "Give three responsibilities of a good digital citizen.",
+      answer: "Respect others, protect privacy and check information before sharing.",
+      solution: "These actions help create safer online spaces, protect people's rights and reduce the spread of misleading content."
+    },
+
+    "24. Online Safety and Privacy": {
+      explanation: "Online safety means protecting yourself and your information while using digital services. Personal information can include your home address, passwords, phone number and private photographs. Privacy settings, strong unique passwords and careful sharing habits can reduce risks. People should be cautious with unexpected links, suspicious messages and requests for private information. If something online feels unsafe, they should stop interacting and tell a trusted adult.",
+      example: "A student receives an unexpected message asking for their account password. They do not reply and report the message.",
+      steps: [
+        "Keep passwords private and use strong, unique passwords.",
+        "Avoid sharing personal information publicly.",
+        "Check links and messages before interacting with them.",
+        "Report suspicious behaviour and ask a trusted adult for help."
+      ],
+      practice: "Why should passwords never be shared with other people?",
+      answer: "Because someone could use a password to access an account without permission.",
+      solution: "Passwords protect private accounts and information. Keeping them confidential reduces the risk of account misuse."
+    },
+
+    "25. Media and Information Literacy": {
+      explanation: "Media and information literacy is the ability to find, understand, evaluate and use information responsibly. People receive information through websites, newspapers, television, social media and other sources. Not all information is accurate or unbiased. It is important to check the author's identity, publication date, evidence and purpose. Comparing trustworthy sources can help people distinguish reliable information from rumours or misleading claims.",
+      example: "A student compares a science fact from a social media post with information from a recognised educational source.",
+      steps: [
+        "Identify who created the information.",
+        "Check when and where it was published.",
+        "Look for evidence and supporting sources.",
+        "Compare it with other reliable information before sharing."
+      ],
+      practice: "Name two things you should check before trusting an online article.",
+      answer: "The author's reliability and the evidence supporting the claims.",
+      solution: "A trustworthy author should provide accurate information, while evidence helps readers check whether the article's statements are supported."
+    },
+
+    "26. Financial Literacy and Budgeting": {
+      explanation: "Financial literacy means understanding how money is earned, saved, spent and managed. A budget is a plan for how available money will be used. It helps people compare income with expenses and make decisions about needs and wants. Saving means keeping some money for future goals or unexpected costs. Financial planning encourages responsible choices rather than spending without considering consequences.",
+      example: "A student receives a small allowance and plans how much to save, how much to spend on school supplies and how much to keep for other needs.",
+      steps: [
+        "Work out the amount of money available.",
+        "List necessary expenses and priorities.",
+        "Decide how much can be saved.",
+        "Track spending and adjust the plan when needed."
+      ],
+      practice: "If someone has Rs. 1,000 and saves Rs. 200, how much remains for spending?",
+      answer: "Rs. 800.",
+      solution: "Subtract the savings from the total amount: Rs. 1,000 - Rs. 200 = Rs. 800. This shows how a budget separates savings from spending money."
+    },
+
+    "27. Healthy Daily Habits": {
+      explanation: "Healthy daily habits are regular actions that support physical, mental and social well-being. These include getting enough sleep, eating balanced meals, staying hydrated, being physically active and taking breaks from screens. Healthy habits work best when they are realistic and consistent. People have different needs, so routines should support well-being rather than become strict rules that create unnecessary pressure.",
+      example: "A student follows a balanced routine that includes school, meals, outdoor activity, homework, relaxation and sufficient sleep.",
+      steps: [
+        "Create a realistic daily routine.",
+        "Include regular meals and enough water.",
+        "Make time for movement, rest and sleep.",
+        "Review the routine and adjust it when necessary."
+      ],
+      practice: "Name four habits that can support everyday well-being.",
+      answer: "Sufficient sleep, balanced meals, hydration and regular physical activity.",
+      solution: "Sleep supports rest, balanced meals provide nutrients, hydration supports normal body functions and physical activity contributes to general health."
+    },
+
+    "28. Personal Hygiene and Well-being": {
+      explanation: "Personal hygiene means keeping the body and surroundings clean to support health and comfort. It includes washing hands, brushing teeth, bathing regularly, wearing clean clothes and keeping personal items clean. Good hygiene can reduce the spread of germs and help prevent some illnesses. Well-being also includes looking after emotional and social needs, not only physical cleanliness.",
+      example: "A student washes their hands before eating, brushes their teeth and keeps their school supplies clean.",
+      steps: [
+        "Wash hands at important times, especially before eating.",
+        "Brush teeth regularly and maintain oral hygiene.",
+        "Keep clothes and personal items clean.",
+        "Maintain clean surroundings and practise healthy routines."
+      ],
+      practice: "Why is handwashing important?",
+      answer: "It helps remove germs and reduce their spread.",
+      solution: "Hands touch many surfaces and can carry germs. Washing them with soap and water helps reduce the chance of transferring germs to food, people and objects."
+    },
+
+    "29. Community Responsibility and Volunteering": {
+      explanation: "Community responsibility means contributing positively to the place where people live, study and work. It includes respecting shared spaces, following reasonable rules, helping others and caring for the environment. Volunteering means giving time or skills to support a cause without expecting payment. Community activities can build cooperation, empathy and a sense of responsibility.",
+      example: "Students organise a school clean-up activity and encourage classmates to place waste in the correct bins.",
+      steps: [
+        "Identify a need in your school or community.",
+        "Choose a safe and suitable way to help.",
+        "Work with others and share responsibilities.",
+        "Reflect on the results and what could be improved."
+      ],
+      practice: "Give two examples of how students can contribute positively to their community.",
+      answer: "Helping with a school clean-up and supporting a community donation drive.",
+      solution: "Both activities address community needs. They encourage cooperation and show that even small contributions can make shared spaces and services better."
+    },
+
+    "30. Planning for the Future and Lifelong Learning": {
+      explanation: "Planning for the future means thinking about personal interests, education, responsibilities and possible career paths. Plans can change as people gain new experiences and discover different opportunities. Lifelong learning is the habit of continuing to develop knowledge and skills throughout life. It can happen through school, training, reading, projects, work and practical experiences. Being flexible helps people adapt when circumstances or goals change.",
+      example: "A student interested in technology studies computer science, tries small coding projects and explores different careers before choosing a future direction.",
+      steps: [
+        "Explore subjects, activities and careers that interest you.",
+        "Identify skills and knowledge you may need.",
+        "Set short-term goals that support longer-term plans.",
+        "Review your plans as you learn and discover new opportunities."
+      ],
+      practice: "What is lifelong learning, and why is it important?",
+      answer: "Lifelong learning means continuing to gain knowledge and skills throughout life. It helps people adapt and develop.",
+      solution: "Technology, workplaces and society change over time. Continuing to learn helps people understand new developments, improve their abilities and respond to new opportunities."
+    }
+
+  }
+});
+
+console.log("ONEWORLD Life Skills: 30 chapters loaded.");
+console.log("ONEWORLD: all 620 planned chapter lessons are now complete.");
